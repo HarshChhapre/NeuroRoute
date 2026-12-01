@@ -37,13 +37,19 @@ Final Response
 ## Implemented Features
 
 - Rule-based input complexity estimation
-- Dynamic directed acyclic graph generation
-- Multi-model selection
+- Dynamic directed acyclic graph (DAG) generation
+- Adaptive multi-model selection
 - Risk-aware inference planning
 - Retrieval and calculator requirement detection
 - Computational token budget allocation
 - Groq API integration
-- Inference latency and token usage measurement
+- Dependency-aware graph execution using topological sorting
+- Centralized inference orchestration engine
+- Multi-model response verification
+- Node-level execution tracing
+- Execution error handling
+- End-to-end inference latency and token usage tracking
+- Interactive command-line interface
 
 ## Technology Stack
 
@@ -99,7 +105,7 @@ python main.py
 - [x] Model provider
 - [x] Complexity estimator
 - [x] Dynamic graph planner
-- [ ] Graph execution engine
+- [x] Graph execution engine
 - [ ] Calculator integration
 - [ ] Retrieval-augmented generation
 - [ ] Confidence evaluation
