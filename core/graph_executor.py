@@ -3,12 +3,18 @@ import time
 import networkx as nx
 
 from providers.groq_provider import GroqProvider
+from tools.calculator import CalculatorTool
+from tools.retrieval import RetrievalTool
 
 
 class GraphExecutor:
 
     def __init__(self):
         self.provider = GroqProvider()
+        self.tools = {
+            "calculator": CalculatorTool(),
+            "retrieval": RetrievalTool()
+        }
 
         self.handlers = {
             "input": self.execute_input,
@@ -42,11 +48,26 @@ class GraphExecutor:
         return result
 
     def execute_tool(self, node, state):
+
         tool_name = node["tool"]
 
-        raise NotImplementedError(
-            f"Tool '{tool_name}' is not implemented yet."
-        )
+        tool = self.tools.get(tool_name)
+
+        if tool is None:
+            raise ValueError(
+                f"Unknown tool: {tool_name}"
+            )
+
+        result = tool.run(state["query"])
+
+        state["tool_results"][tool_name] = result
+
+        if result["status"] == "failed":
+            raise ValueError(
+                result.get("error", "Tool execution failed")
+            )
+
+        return result
 
     def execute_verifier(self, node, state):
         prompt = f"""

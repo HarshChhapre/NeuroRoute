@@ -53,6 +53,13 @@ def main():
             print("\nExecution failed:", execution["error"])
             continue
 
+        if execution["tool_results"]:
+
+            print("\n--- TOOL RESULTS ---")
+
+            for name, tool_result in execution["tool_results"].items():
+                print("Tool:", name)
+                print("Result:", tool_result)
         print("\n--- FINAL ANSWER ---")
 
         print(execution["answer"])

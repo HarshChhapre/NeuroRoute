@@ -36,20 +36,53 @@ Final Response
 
 ## Implemented Features
 
+### Core Inference Architecture
+
 - Rule-based input complexity estimation
-- Dynamic directed acyclic graph (DAG) generation
-- Adaptive multi-model selection
+- Dynamic Directed Acyclic Graph (DAG) generation
+- Adaptive multi-model selection (Light, Medium, Heavy)
 - Risk-aware inference planning
-- Retrieval and calculator requirement detection
-- Computational token budget allocation
-- Groq API integration
+- Automatic retrieval and calculator requirement detection
+- Complexity-based computational token budget allocation
+- Groq API integration for multi-model inference
 - Dependency-aware graph execution using topological sorting
 - Centralized inference orchestration engine
+
+### Tool Integration
+
+- Safe AST-based mathematical calculator
+- Basic arithmetic, percentage, power and square root operations
+- TF-IDF based document retrieval
+- TXT and PDF document loading support
+- Document chunking and indexing
+- Cosine similarity based context selection
+- Retrieval-Augmented Generation (RAG)
+- Dynamic multi-tool graph generation and execution
+- Structured tool execution results
+
+### Response Verification and Reliability
+
 - Multi-model response verification
-- Node-level execution tracing
+- High-risk query detection
 - Execution error handling
-- End-to-end inference latency and token usage tracking
-- Interactive command-line interface
+- Execution graph validation
+
+### Performance Monitoring
+
+- Node-level execution tracing
+- Model inference latency tracking
+- Tool execution latency tracking
+- Input and output token usage tracking
+- End-to-end inference latency measurement
+- Planned versus executed node tracking
+
+### User Interface
+
+- Interactive command-line interface (CLI)
+- Complexity score and routing explanations
+- Generated execution graph display
+- Tool results and final answer display
+- Model usage and performance metrics display
 
 ## Technology Stack
 
@@ -100,20 +133,19 @@ python main.py
 
 ## Development Roadmap
 
-- [x] Project initialization
-- [x] API integration
-- [x] Model provider
-- [x] Complexity estimator
-- [x] Dynamic graph planner
-- [x] Graph execution engine
-- [ ] Calculator integration
-- [ ] Retrieval-augmented generation
-- [ ] Confidence evaluation
-- [ ] Dynamic escalation
-- [ ] Computational budget enforcement
-- [ ] Multimodal inference
-- [ ] Interactive dashboard
-- [ ] Performance benchmarking
+- [x] Phase 1 - Project setup
+- [x] Phase 2 - GitHub repository setup
+- [x] Phase 3 - AI model and API integration
+- [x] Phase 4 - Complexity estimation engine
+- [x] Phase 5 - Dynamic execution graph planner
+- [x] Phase 6 - Graph execution and inference orchestration
+- [x] Phase 7 - Calculator and RAG integration
+- [ ] Phase 8 - Confidence evaluation and automatic escalation
+- [ ] Phase 9 - Computational budget enforcement
+- [ ] Phase 10 - Multimodal inference
+- [ ] Phase 11 - Streamlit dashboard
+- [ ] Phase 12 - Benchmarking and performance evaluation
+- [ ] Phase 13 - Final documentation, presentation and demo
 
 ## Project Objective
 

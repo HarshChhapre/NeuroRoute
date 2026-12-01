@@ -1,0 +1,15 @@
+NeuroRoute is an adaptive AI inference architecture developed for the SpectoV National Hackathon under problem statement SNH-AI-02.
+
+NeuroRoute uses three model tiers: light, medium, and heavy. Simple queries are assigned to lightweight models, while complex queries may require more powerful models.
+
+The complexity estimator evaluates input length, reasoning requirements, mathematical operations, retrieval requirements, and risk indicators.
+
+The graph planner generates a directed acyclic graph using NetworkX. Each node represents an operation such as model inference, retrieval, calculation, or verification.
+
+The graph execution engine executes nodes in topological order and records execution latency, model usage, and token consumption.
+
+Retrieval-Augmented Generation allows NeuroRoute to retrieve relevant information from a local knowledge base before generating an answer.
+
+The project aims to reduce unnecessary computational effort while maintaining response quality through adaptive inference.
+
+NeuroRoute uses Python, Groq API, NetworkX, Scikit-learn, and Streamlit as its primary technology stack.

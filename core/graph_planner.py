@@ -9,6 +9,7 @@
 import time
 import networkx as nx
 
+
 from config import (
     LIGHT_MODEL,
     MEDIUM_MODEL,
