@@ -401,13 +401,14 @@ class GraphExecutor:
     # Main Graph Execution Engine
     # --------------------------------------------------
 
-    def execute(self, graph, query):
+    def execute(self, graph, query, budget_manager=None):
 
         start_time = time.perf_counter()
 
         # Fresh computational budget for every query.
 
-        budget_manager = BudgetManager()
+        if budget_manager is None:
+            budget_manager = BudgetManager()
 
         self.provider = BudgetedProvider(
             provider=self.base_provider,

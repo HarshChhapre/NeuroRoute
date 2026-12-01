@@ -5,14 +5,12 @@ from core.engine import NeuroRouteEngine
 def display_graph(graph):
 
     for source, target in graph.edges():
-
         print(f"{source} -> {target}")
 
 
 def display_result(result):
 
     estimation = result["estimation"]
-
     execution = result["execution"]
 
     print("\n--- COMPLEXITY ESTIMATION ---")
@@ -42,16 +40,16 @@ def display_result(result):
         )
 
         if "confidence" in trace:
+            print("  Confidence:", trace["confidence"])
 
-            print(
-                "  Confidence:",
-                trace["confidence"]
-            )
+        if "decision" in trace:
+            print("  Decision:", trace["decision"])
 
-            print(
-                "  Decision:",
-                trace["decision"]
-            )
+        if "error" in trace:
+            print("  Error:", trace["error"])
+
+        if "recovery" in trace:
+            print("  Recovery:", trace["recovery"])
 
     if execution["tool_results"]:
 
@@ -65,12 +63,23 @@ def display_result(result):
             print("Result:", tool_result)
 
     if execution["status"] in (
-            "failed",
-            "budget_exhausted"
+        "failed",
+        "budget_exhausted"
     ):
 
         print("\nExecution failed:")
         print(execution["error"])
+
+    elif (
+        estimation.get("high_risk")
+        and execution.get("accepted") is not True
+    ):
+
+        print("\n--- RESPONSE WITHHELD ---")
+        print(
+            "High-risk response did not pass "
+            "confidence verification."
+        )
 
     else:
 
@@ -126,7 +135,27 @@ def display_result(result):
             item["previous_confidence"]
         )
 
+    print("\n--- REFINEMENT HISTORY ---")
+
+    if not execution.get("refinement_history"):
+
+        print("No refinement performed.")
+
+    for item in execution.get(
+        "refinement_history", []
+    ):
+
+        print(
+            f'Attempt {item["attempt"]} | '
+            f'Model: {item["model"]} | '
+            f'Reason: {item["reason"]}'
+        )
+
     print("\n--- MODEL USAGE ---")
+
+    if not execution["model_calls"]:
+
+        print("No new model calls.")
 
     for call in execution["model_calls"]:
 
@@ -137,16 +166,18 @@ def display_result(result):
             f'{call["total_tokens"]} tokens'
         )
 
+        if call.get("retry_count", 0):
+
+            print(
+                "  API retries:",
+                call["retry_count"]
+            )
+
     print("\n--- PERFORMANCE METRICS ---")
 
     print("Status:", execution["status"])
-
     print("Final Model:", execution["final_model"])
-
-    print(
-        "Total Tokens:",
-        execution["total_tokens"]
-    )
+    print("Total Tokens:", execution["total_tokens"])
 
     print(
         "Total System Latency:",
@@ -172,6 +203,11 @@ def display_result(result):
     print(
         "Escalation Count:",
         execution["escalation_count"]
+    )
+
+    print(
+        "Refinement Count:",
+        execution.get("refinement_count", 0)
     )
 
     print(
@@ -226,6 +262,121 @@ def display_result(result):
             budget["elapsed_seconds"]
         )
 
+    # Advanced optimization metrics
+
+    print("\n--- ADVANCED OPTIMIZATION ---")
+
+    cache = result.get("cache", {})
+    cache_hit = cache.get("hit", False)
+
+    if cache_hit:
+
+        print(
+            "Note: Planning, routing and retrieval "
+            "details below refer to the original "
+            "cached execution."
+        )
+
+    print(
+        "Estimation Method:",
+        estimation.get("estimation_method", "rules")
+    )
+
+    print(
+        "AI Planning:",
+        estimation.get("ai_planning_status")
+    )
+
+    routing = result.get("routing", {})
+
+    print(
+        "Historical Optimization:",
+        routing.get("optimized", False)
+    )
+
+    print(
+        "Default Model:",
+        routing.get("default_model")
+    )
+
+    print(
+        "Selected Model:",
+        routing.get("selected_model")
+    )
+
+    print(
+        "Routing Reason:",
+        routing.get("reason")
+    )
+
+    print(
+        "Historical Samples:",
+        routing.get("samples", 0)
+    )
+
+    parallel = execution.get(
+        "parallel_execution", {}
+    )
+
+    print(
+        "Parallel Batches:",
+        parallel.get("parallel_batches", 0)
+    )
+
+    print(
+        "Parallel Tools:",
+        parallel.get("parallel_tools", 0)
+    )
+
+    print(
+        "Parallel Latency:",
+        parallel.get("parallel_latency_ms", 0),
+        "ms"
+    )
+
+    print("Cache Hit:", cache_hit)
+
+    print(
+        "Saved Tokens:",
+        cache.get("saved_tokens", 0)
+    )
+
+    if cache_hit:
+
+        print(
+            "Original Latency:",
+            cache.get("original_latency_ms"),
+            "ms"
+        )
+
+    print(
+        "History Status:",
+        result.get("history_status")
+    )
+
+    print(
+        "History Record ID:",
+        result.get("history_id")
+    )
+
+    if result.get("history_error"):
+
+        print(
+            "History Error:",
+            result["history_error"]
+        )
+
+    print(
+        "Retrieval Method:",
+        execution.get(
+            "tool_results", {}
+        ).get(
+            "retrieval", {}
+        ).get(
+            "retrieval_method", "Not required"
+        )
+    )
+
 
 def main():
 
@@ -243,10 +394,10 @@ def main():
 
         if query.lower() == "exit":
 
+            print("Exiting NeuroRoute.")
             break
 
         if not query:
-
             continue
 
         try:
