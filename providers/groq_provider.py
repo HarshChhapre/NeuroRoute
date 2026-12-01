@@ -65,10 +65,12 @@ class GroqProvider:
         usage = response.usage
 
         return {
+            "finish_reason": response.choices[0].finish_reason,
             "answer": response.choices[0].message.content or "",
             "model": model,
             "latency_ms": round(latency_ms, 2),
             "input_tokens": usage.prompt_tokens if usage else None,
             "output_tokens": usage.completion_tokens if usage else None,
             "total_tokens": usage.total_tokens if usage else None
+
         }

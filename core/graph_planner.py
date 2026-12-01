@@ -94,27 +94,43 @@ class GraphPlanner:
         for dependency in dependencies:
             graph.add_edge(dependency, "inference")
 
+
         last_node = "inference"
 
-        # Add verification when required
-        if estimation["needs_verification"]:
+        requires_evaluation = (
+            estimation["needs_verification"]
+            or estimation["needs_retrieval"]
+            or estimation["needs_calculator"]
+            or estimation["complexity"] != "easy"
+        )
+
+        graph.graph["requires_evaluation"] = (
+            requires_evaluation
+        )
+
+        if requires_evaluation:
+
+            evaluation_model = (
+                MEDIUM_MODEL
+                if estimation["needs_verification"]
+                else LIGHT_MODEL
+            )
 
             graph.add_node(
-                "verification",
-                type="verifier",
-                model=MEDIUM_MODEL,
-                label="Response Verification",
+                "confidence",
+                type="confidence",
+                model=evaluation_model,
+                label="Confidence Evaluation",
                 max_tokens=512
             )
 
             graph.add_edge(
                 last_node,
-                "verification"
+                "confidence"
             )
 
-            last_node = "verification"
+            last_node = "confidence"
 
-        # Every graph ends with an output node
         graph.add_node(
             "output",
             type="output",
@@ -122,6 +138,7 @@ class GraphPlanner:
         )
 
         graph.add_edge(last_node, "output")
+
 
         # Validate the generated graph
         if not nx.is_directed_acyclic_graph(graph):
