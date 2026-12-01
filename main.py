@@ -64,7 +64,10 @@ def display_result(result):
             print("Tool:", name)
             print("Result:", tool_result)
 
-    if execution["status"] == "failed":
+    if execution["status"] in (
+            "failed",
+            "budget_exhausted"
+    ):
 
         print("\nExecution failed:")
         print(execution["error"])
@@ -175,6 +178,53 @@ def display_result(result):
         "Termination Reason:",
         execution["termination_reason"]
     )
+
+    budget = execution.get("budget")
+
+    if budget:
+
+        print("\n--- COMPUTATIONAL BUDGET ---")
+
+        print(
+            "Total Token Budget:",
+            budget["max_total_tokens"]
+        )
+
+        print(
+            "Used Tokens:",
+            budget["used_tokens"]
+        )
+
+        print(
+            "Remaining Tokens:",
+            budget["remaining_tokens"]
+        )
+
+        print(
+            "Budget Utilization:",
+            f'{budget["budget_utilization"]}%'
+        )
+
+        print(
+            "Model Calls:",
+            f'{budget["model_calls"]}/'
+            f'{budget["max_model_calls"]}'
+        )
+
+        print(
+            "Budget Exceeded:",
+            budget["budget_exceeded"]
+        )
+
+        print(
+            "Usage Unknown:",
+            budget["usage_unknown"]
+        )
+
+        print(
+            "Elapsed Seconds:",
+            budget["elapsed_seconds"]
+        )
 
 
 def main():

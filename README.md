@@ -94,6 +94,28 @@ Final Response
 - Final model identification
 - Execution termination reason tracking
 
+
+### Computational Budget Management
+
+- Per-query computational budget allocation
+- Adaptive model completion token limits
+- Prompt token estimation with safety margins
+- Real-time token consumption tracking
+- Remaining budget calculation
+- Budget-aware inference and confidence evaluation
+- Automatic blocking of insufficient-budget requests
+- Maximum model call limits
+- Execution time checks before model calls
+- Unknown token usage handling
+- Actual budget overflow detection
+- Same-model response refinement
+- Automatic truncated response recovery
+- Bounded refinement attempts
+- Graceful budget exhaustion handling
+- Budget utilization analytics
+- Deterministic budget and recovery testing
+
+
 ### User Interface
 
 - Interactive command-line interface (CLI)
@@ -164,7 +186,7 @@ python main.py
 
 ### Advanced Self-Optimization
 
-- [ ] Phase 9 - Computational budget enforcement
+- [x] Phase 9 - Computational budget enforcement
 - [ ] Phase 9.1 - SQLite execution history
 - [ ] Phase 9.2 - Historical performance-based routing
 - [ ] Phase 9.3 - Hybrid complexity estimation

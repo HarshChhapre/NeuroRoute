@@ -8,6 +8,7 @@ from config import (
     CONFIDENCE_THRESHOLD,
     CONFIDENCE_MAX_TOKENS
 )
+from providers.budgeted_provider import BudgetExceededError
 
 
 class ConfidenceEvaluator:
@@ -171,6 +172,8 @@ Return only a valid JSON object with these fields:
                 )
             }
 
+        except BudgetExceededError:
+            raise
         except Exception as error:
 
             return {
