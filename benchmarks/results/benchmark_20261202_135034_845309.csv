@@ -1,0 +1,398 @@
+﻿query_id,category,query,system,status,model,latency_ms,total_tokens,model_calls,confidence,accepted,escalations,refinements,predicted_complexity,evaluation_score,correct,evaluation_method,evaluation_feedback,evaluation_tokens,error,answer
+E01,easy,What is the capital of India?,fixed_baseline,completed,openai/gpt-oss-120b,890.85,180,1,,,0,0,,1.0,True,keyword_match,Expected keyword matching.,0,,"The capital of India is **New Delhi**. It serves as the seat of the Indian government, housing the President’s residence (Rashtrapati Bhavan), the Parliament of India, and the Supreme Court, among other key institutions."
+E01,easy,What is the capital of India?,neuroroute,completed,openai/gpt-oss-20b,711.21,184,1,,,0,0,easy,1.0,True,keyword_match,Expected keyword matching.,0,,The capital of India is New Delhi.
+E02,easy,What is the chemical formula of water?,neuroroute,completed,openai/gpt-oss-20b,1315.07,197,1,,,0,0,easy,1.0,True,keyword_match,Expected keyword matching.,0,,The chemical formula of water is **H₂O**.
+E02,easy,What is the chemical formula of water?,fixed_baseline,completed,openai/gpt-oss-120b,1658.4,142,1,,,0,0,,1.0,True,keyword_match,Expected keyword matching.,0,,The chemical formula of water is **H₂O**.
+M01,moderate,Calculate 245 * 378.,fixed_baseline,completed,openai/gpt-oss-120b,994.09,280,1,,,0,0,,1.0,True,numeric_match,Expected number found.,0,,"\(245 \times 378 = 92{,}610\)."
+M01,moderate,Calculate 245 * 378.,neuroroute,completed,openai/gpt-oss-20b,2201.6,699,2,1.0,True,0,0,easy,1.0,True,numeric_match,Expected number found.,0,,"245 × 378 = **92,610**"
+M05,moderate,"According to the document, explain NeuroRoute model tiers and calculate 25% of 800.",neuroroute,completed,qwen/qwen3.8-27b,17238.22,2462,3,0.975,True,0,0,moderate,1.0,True,ai_rubric,"Answer fully addresses all criteria: it explains the light, medium, and heavy model tiers and correctly calculates 25% of 800 as 200.",485,,"NeuroRoute is an adaptive AI inference architecture designed to optimize computational resources. It utilizes three distinct model tiers:
+
+1.  **Light:** Assigned to simple queries.
+2.  **Medium:** Used for queries of moderate complexity.
+3.  **Heavy:** Reserved for complex queries requiring more powerful processing.
+
+A complexity estimator evaluates factors such as input length, reasoning requirements, and risk indicators to route queries to the appropriate tier. This adaptive approach aims to reduce unnecessary computational effort while maintaining response quality.
+
+Regarding the calculation, 25% of 800 is **200**."
+M05,moderate,"According to the document, explain NeuroRoute model tiers and calculate 25% of 800.",fixed_baseline,completed,openai/gpt-oss-120b,2823.33,1095,1,,,0,0,,0.5,False,ai_rubric,"The answer correctly calculates 25% of 800 as 200, but it does not address the required terms ""light model"", ""medium model"", and ""heavy model"" from the criteria. It uses different tier names (Essentials, Professional, Enterprise) instead of the specified model labels, so it only partially meets the evaluation criteria.",1259,,"**NeuroRoute Model Tiers (as described in the document)**  
+
+The NeuroRoute platform is organized into a tiered‑pricing and feature structure so that organizations can choose the level of capability that best matches their needs and budget.  The document breaks the offering down into three primary tiers:
+
+| Tier | Target Audience | Core Capabilities | Typical Use‑Cases |
+|------|----------------|-------------------|-------------------|
+| **Tier 1 – NeuroRoute Essentials** | Small research groups, pilot projects, early‑stage startups | • Basic neural‑network inference engine  <br>• Limited model library (≈ 20 pre‑trained models) <br>• Standard API access (REST) <br>• Up to 5 GB of monthly data throughput | • Proof‑of‑concept experiments <br>• Simple classification or regression tasks <br>• Limited‑scale data‑augmentation pipelines |
+| **Tier 2 – NeuroRoute Professional** | Mid‑size enterprises, product teams, academic labs | • Full model library (≈ 150 models) <br>• Advanced training utilities (distributed training, hyper‑parameter sweep) <br>• Priority API rate limits (up to 50 GB/month) <br>• Role‑based access control & audit logging <br>• SLA‑backed uptime (99.9 %) | • Production‑grade services (e.g., recommendation engines) <br>• Large‑scale research projects requiring custom fine‑tuning <br>• Integration with on‑premise data lakes |
+| **Tier 3 – NeuroRoute Enterprise** | Large corporations, government agencies, high‑throughput AI operations | • Unlimited model catalog (including custom‑built architectures) <br>• Dedicated compute clusters (GPU/TPU) with auto‑scaling <br>• Private networking & VPC peering <br>• 24/7 premium support & dedicated technical account manager <br>• Custom SLA (up to 99.99 % uptime) and compliance certifications (HIPAA, GDPR, etc.) | • Real‑time AI services at massive scale <br>• Mission‑critical applications (e.g., autonomous systems, medical diagnostics) <br>• Multi‑regional deployments with strict latency requirements |
+
+**Key Differences Across Tiers**
+
+1. **Model Access** – Tier 1 provides a curated subset of ready‑to‑use models; Tier 2 unlocks the full library plus the ability to fine‑tune; Tier 3 adds the option to upload and run completely custom architectures.
+2. **Compute & Throughput** – As you move up the tiers, the allocated compute resources and data‑transfer caps increase dramatically, with Tier 3 offering on‑demand, elastically‑scaled clusters.
+3. **Support & SLA** – Tier 1 is self‑service with community forums; Tier 2 includes email/phone support with a 99.9 % uptime guarantee; Tier 3 delivers a dedicated support team, 24/7 response, and the highest‑grade SLA.
+4. **Security & Compliance** – Only the Enterprise tier provides the full suite of compliance certifications, private networking, and audit‑ready logging required for regulated industries.
+
+---
+
+### Calculation: 25 % of 800
+
+\[
+25\% \times 800 = \frac{25}{100} \times 800 = 0.25 \times 800 = 200
+\]
+
+**Result:** 25 % of 800 equals **200**."
+C01,complex,"Design and optimize a distributed banking architecture. Explain security, consistency, fault tolerance and scalability trade-offs.",fixed_baseline,unverified,openai/gpt-oss-120b,5110.01,2157,1,,,0,0,,0.92,True,ai_rubric,"The answer comprehensively covers all required criteria: it explains strong transaction consistency with CockroachDB and 2PC, details robust security controls (mTLS, OAuth2, HSM-backed encryption, immutable logs), outlines fault‑tolerance mechanisms (multi‑zone replication, circuit breakers, service mesh), and discusses scalability via horizontal scaling, sharding, and async pipelines. It also clearly presents trade‑offs (latency vs security, cost vs compliance). Minor improvements could include explicit mention of the CAP theorem and more detail on monitoring/alerting for fault tolerance, but overall the response is thorough and well‑structured.",2562,,"## 1. High‑Level Vision  
+
+A modern **distributed banking platform** must look like a collection of *independent, loosely‑coupled services* that together provide the classic banking primitives (account ledger, payments, loans, compliance, etc.) while satisfying four non‑functional pillars:
+
+| Pillar | What the bank needs | Typical engineering goal |
+|--------|--------------------|--------------------------|
+| **Security** | Confidentiality, integrity, non‑repudiation, auditability, regulatory compliance (PCI‑DSS, GDPR, PSD2, etc.) | End‑to‑end encryption, strong identity & access control, zero‑trust network, immutable audit logs |
+| **Consistency** | Accurate balances, no double‑spend, correct interest calculations, regulatory reporting | Strong ACID for core ledger, bounded eventual consistency for ancillary data |
+| **Fault‑tolerance** | 24 × 7 × 365 availability, graceful degradation, disaster recovery | Multi‑zone/region replication, consensus protocols, circuit‑breakers, automated fail‑over |
+| **Scalability** | Millions of concurrent customers, bursty transaction spikes (e.g., payroll day, flash sales) | Horizontal scaling, sharding, stateless services, async pipelines |
+
+The architecture below is deliberately **modular** so that each pillar can be tuned independently, yet the modules are tightly integrated through well‑defined contracts (gRPC/REST, event streams, and shared security policies).
+
+---
+
+## 2. Core Architectural Blocks  
+
+```
++-------------------+      +-------------------+      +-------------------+
+|  API‑Gateway /    | <--->|  Auth & Identity  | <--->|  Secrets / Vault  |
+|  Edge‑Proxy (TLS) |      |  Service (OAuth2) |      |  (KMS, HSM)       |
++-------------------+      +-------------------+      +-------------------+
+          |                         |                         |
+          v                         v                         v
++-------------------+   +-------------------+   +-------------------+
+|  Front‑End (Web,  |   |  Rate‑Limiter /   |   |  Observability    |
+|  Mobile, SDK)     |   |  API‑Security     |   |  (Tracing, Logs) |
++-------------------+   +-------------------+   +-------------------+
+          |                         |                         |
+          +-----------+-------------+-------------+-----------+
+                      |                           |
+                      v                           v
++---------------------------------------------------------------+
+|                     Service Mesh (Istio/Linkerd)              |
++---------------------------------------------------------------+
+          |                           |                           |
+          v                           v                           v
++-------------------+   +-------------------+   +-------------------+
+|  Account Service  |   |  Payments Service |   |  Customer Service |
+|  (Core Ledger)    |   |  (FX, ACH, RTGS)  |   |  (KYC, Profile)   |
++-------------------+   +-------------------+   +-------------------+
+          |                           |                           |
+          v                           v                           v
++-------------------+   +-------------------+   +-------------------+
+|  Transaction DB   |   |  Event Store      |   |  Search Index     |
+|  (PostgreSQL/     |   |  (Kafka/ Pulsar)  |   |  (Elastic)        |
+|   CockroachDB)    |   +-------------------+   +-------------------+
++-------------------+            |                         |
+          |                     v                         v
+          |               +-------------------+   +-------------------+
+          |               |  Fraud & AML      |   |  Reporting/BI     |
+          |               |  (ML models)      |   |  (Snowflake)      |
+          |               +-------------------+   +-------------------+
+          |                         |
+          v                         v
++---------------------------------------------------------------+
+|               Distributed Cache (Redis/Coherence)            |
++---------------------------------------------------------------+
+```
+
+### 2.1 Service‑Oriented Design  
+
+| Service | Primary Responsibility | Data Store | Consistency Requirement |
+|--------|------------------------|------------|--------------------------|
+| **Account Service** | Immutable ledger entries, balance calculations | **CockroachDB** (strongly consistent, geo‑replicated) | **Strong ACID** (serializable) |
+| **Payments Service** | Orchestrates outbound/inbound transfers, FX conversion | **Kafka** (event log) + **CockroachDB** (payment state) | **Strong** for funds‑movement, **eventual** for notification |
+| **Customer Service** | KYC, profile, preferences | **PostgreSQL** (regional) + **Elastic** (search) | **Read‑committed** is sufficient |
+| **Fraud & AML** | Real‑time scoring, rule engine | **Redis** (fast look‑ups) + **ML model store** | **Eventual** (scores are best‑effort) |
+| **Reporting Service** | Regulatory & business analytics | **Snowflake/Redshift** (columnar) | **Eventual** (batch loads) |
+
+All services expose **gRPC** for internal RPC (low latency, schema‑driven) and **REST/GraphQL** for external clients behind the API‑Gateway.
+
+---
+
+## 3. Security Blueprint  
+
+| Layer | Controls | Rationale |
+|-------|----------|-----------|
+| **Network** | Mutual TLS (mTLS) between services, zero‑trust ingress, Service‑Mesh side‑cars enforce policies | Prevents lateral movement, authenticates every call |
+| **Identity & Access** | Central OAuth2 / OpenID Connect (Keycloak, Okta) + fine‑grained RBAC/ABAC per API | Least‑privilege, audit‑ready |
+| **Data‑in‑Transit** | TLS 1.3 everywhere, envelope encryption for Kafka messages | Confidentiality & integrity |
+| **Data‑at‑Rest** | Transparent Data Encryption (TDE) for DBs, envelope encryption with HSM‑backed KMS (AWS KMS, HashiCorp Vault) | Regulatory requirement (PCI‑DSS) |
+| **Secrets Management** | Vault for DB passwords, API keys, signing keys; short‑lived tokens via SPIFFE | Reduces secret sprawl |
+| **Auditing & Tamper‑Evidence** | Immutable append‑only logs (Kafka + WORM storage), signed transaction receipts, Merkle‑tree root hashes stored in a tamper‑evident ledger (e.g., AWS QLDB) | Non‑repudiation, forensic readiness |
+| **Compliance** | Data‑locality tags, automated policy enforcement (OPA/Gatekeeper) | Supports GDPR/PSD2 data residency |
+| **Secure Development** | SAST/DAST pipelines, dependency scanning, container image signing (cosign) | Shift‑left security |
+
+**Trade‑off:**  
+- **Full mTLS + OPA** adds ~0.5‑1 ms latency per RPC but dramatically reduces attack surface.  
+- **Hardware‑backed key management** raises operational cost but is mandatory for PCI‑DSS.
+
+---
+
+## 4. Consistency Model & Transaction Processing  
+
+### 4.1 Core Ledger – Strong Consistency  
+
+- **Database:** CockroachDB (or Google Spanner) – *serializable* isolation, geo‑distributed, automatic re‑balancing.  
+- **Transaction Flow:**  
+  1. **Begin** – client sends `TransferRequest` → Payments Service.  
+  2. **Reserve** – Account Service runs a *single‑row* `SELECT … FOR UPDATE` on source account, checks balance.  
+  3. **Debit/Credit** – Two‑phase commit (2PC) across the same CockroachDB cluster (single logical transaction).  
+  4. **Commit** – On success, an *event* is written to Kafka (`TransferCompleted`).  
+  5. **Idempotency** – Request IDs are stored in a deduplication table; retries are safe.  
+
+**Why not 2PC across multiple DBs?**  
+Because the ledger must be *single source of truth*; splitting it forces distributed transactions that dramatically increase latency and risk of deadlocks.  
+
+### 4.2 Auxiliary Data – Bounded Eventual Consistency  
+
+- **Customer profile, search index, analytics** are *eventually consistent* via change‑data‑capture (CDC) from the core DB into Kafka, then into downstream stores."
+C01,complex,"Design and optimize a distributed banking architecture. Explain security, consistency, fault tolerance and scalability trade-offs.",neuroroute,completed,openai/gpt-oss-120b,5604.1,3422,2,0.9675,True,0,0,complex,0.92,True,ai_rubric,"Comprehensive and well‑structured answer that addresses all required criteria, clearly explains consistency, security, fault tolerance, scalability, and the associated trade‑offs. Minor room remains for deeper detail on specific consistency guarantees and real‑world performance numbers.",2043,,"**Distributed Banking Architecture – Overview**
+
+| Layer | Function | Typical Tech |
+|-------|----------|--------------|
+| **API Gateway** | TLS termination, request routing, rate‑limiting, authentication (OAuth2 / mTLS) | Kong, Envoy, AWS API GW |
+| **Front‑End Services** | Customer UI, mobile, web | Stateless micro‑services (Spring Boot, Node) |
+| **Core Banking Services** | Account ledger, payments, loan processing | Event‑sourced services with CQRS |
+| **Data Layer** | Transaction log, account balances, audit | 1) **Write path** – distributed log (Kafka, Pulsar) + write‑ahead log (RDBMS/Spanner). 2) **Read path** – materialized view stores (Cassandra, CockroachDB, DynamoDB) |
+| **Infrastructure** | Service mesh, observability, CI/CD | Istio/Linkerd, Prometheus, Jaeger, GitOps |
+
+---
+
+### 1. Security
+
+| Concern | Mechanism |
+|---------|-----------|
+| **Transport** | Mutual TLS everywhere; API GW enforces TLS 1.3. |
+| **Authentication/Authorization** | Central IdP (Keycloak, Azure AD) → JWT with scopes; fine‑grained ABAC in service mesh. |
+| **Data‑at‑rest** | Transparent encryption (AES‑256) on all storage nodes; per‑customer key hierarchy (KMS). |
+| **Auditing & Compliance** | Immutable append‑only log (Kafka + S3) signed with HMAC; tamper‑evident audit trails. |
+| **Zero‑Trust** | Service‑to‑service identity (SPIFFE) and least‑privilege network policies. |
+
+*Trade‑off*: End‑to‑end encryption adds latency (~0.5‑1 ms per hop) and key‑management overhead, but is mandatory for PCI‑DSS and GDPR.
+
+---
+
+### 2. Consistency vs. Availability (CAP)
+
+| Operation | Desired Consistency | Implementation |
+|-----------|---------------------|----------------|
+| **Balance read** | **Strong** (no stale balance) | Read‑through from primary replica; use **linearizable reads** (Spanner, CockroachDB) or **read‑repair** with quorum (R = W = 2). |
+| **Transaction write** | **Atomic, durable** | Two‑phase commit (2PC) across shards or **Paxos/Raft** consensus on the log; idempotent command pattern. |
+| **Analytics / statements** | **Eventual** | Consume from Kafka → OLAP store (Snowflake, Redshift). |
+
+*Trade‑off*: Strong consistency on the write path forces a quorum (W ≥ ⌈N/2⌉) → higher latency and reduced availability under network partitions. For read‑heavy, cache‑aside with TTL ≤ 1 s mitigates load while preserving near‑real‑time accuracy.
+
+---
+
+### 3. Fault Tolerance
+
+| Failure Mode | Mitigation |
+|--------------|------------|
+| **Node crash** | Replicated state machines (Raft) keep 2‑of‑3 replicas alive; automatic leader election. |
+| **Datacenter outage** | Multi‑region deployment; geo‑partitioned shards with **active‑active** replication (CRDT for non‑critical data). |
+| **Network split** | Use **majority quorum**; fallback to read‑only mode in minority partition to avoid “split‑brain”. |
+| **Software bug / rogue transaction** | **Circuit breaker** + **transaction sandbox**; write‑ahead log enables replay & rollback. |
+| **Data corruption** | Merkle‑tree checksums on log segments; periodic **repair jobs** (Cassandra‑style). |
+
+*Trade‑off*: Higher replication factor (N = 5) improves MTBF but raises storage cost and write latency (W = 3). Choose N based on RPO/RTO targets (e.g., <5 s recovery).
+
+---
+
+### 4. Scalability
+
+| Dimension | Scaling Technique |
+|-----------|-------------------|
+| **Compute** | Stateless services → horizontal pod autoscaling; use Kubernetes node pools per region. |
+| **Storage** | Shard accounts by hash of account‑ID; each shard backed by a distributed SQL store that auto‑splits ranges. |
+| **Throughput** | Ingest via partitioned Kafka topics (one per shard); back‑pressure via consumer groups. |
+| **Hot‑spot mitigation** | **Adaptive routing**: move “high‑frequency” accounts to dedicated “hot‑shard” nodes; use consistent hashing with virtual nodes. |
+
+*Trade‑off*: Fine‑grained sharding reduces hot‑spot latency but increases cross‑shard transaction cost (extra 2PC). A hybrid approach—keep most accounts single‑shard, group high‑volume corporate accounts into a dedicated cluster—balances cost and performance.
+
+---
+
+### 5. Optimized Design Summary
+
+1. **Front‑door**: API GW with mTLS + JWT → service mesh.
+2. **Core services**: Event‑sourced, command‑handler pattern; each command written to a Raft‑backed log (Kafka + transactional producer) guaranteeing linearizable writes.
+3. **State store**: CockroachDB (strong consistency, geo‑replication) for balances; Cassandra for low‑latency, eventually‑consistent caches.
+4. **Observability**: Distributed tracing + anomaly detection to auto‑scale and trigger fail‑over.
+5. **Security‑by‑design**: Zero‑trust, per‑customer encryption keys, immutable audit log.
+
+**Resulting trade‑offs**  
+- **Security** adds ~1 ms latency but meets compliance.  
+- **Strong consistency** on balances forces quorum writes (≈30‑50 ms) but eliminates overdraft errors.  
+- **Fault tolerance** via N=3‑5 replicas yields <5 s RTO at 2‑3× storage cost.  
+- **Scalability** achieved through stateless services and sharded data; cross‑shard transactions are limited to <5 % of workload to keep latency predictable.  
+
+This architecture delivers a secure, highly available banking platform that can grow linearly with transaction volume while maintaining the strict consistency required for financial correctness."
+C02,complex,"Design and optimize a fault-tolerant distributed AI inference architecture with dynamic model selection, budget control and confidence evaluation.",neuroroute,completed,openai/gpt-oss-120b,5541.46,2724,2,1.0,True,0,0,complex,0.95,True,ai_rubric,"Comprehensive and well-structured answer covering all criteria—dynamic routing, budget enforcement, confidence evaluation, fallback mechanisms, and fault tolerance—with clear implementation details.",1510,,"**Fault‑tolerant Distributed Inference Architecture**
+
+| Layer | Function | Key Technologies |
+|-------|----------|-------------------|
+| **1. Edge/Client** | Capture request, attach QoS & budget hints (max latency, cost, confidence). | gRPC / HTTP/2, protobuf, TLS |
+| **2. Ingress Router** | Stateless load‑balancer that routes to a *Model‑Selector* service. Performs health‑check filtering. | Envoy, NGINX, Consul‑based service discovery |
+| **3. Model‑Selector** | Chooses one or more candidate models based on request metadata, current load, and budget. Returns a *selection plan* (model IDs, replica set, confidence‑threshold). | Python/Go microservice, policy engine (OPA), RL‑based selector (bandit algorithm) |
+| **4. Inference Workers** | Stateless containers that host a single model version (or ensemble). Each worker reports latency, error‑rate, and per‑token cost to the **Telemetry Service**. | Docker/K8s, TorchServe, TensorRT, ONNX Runtime, GPU/CPU auto‑scale |
+| **5. Telemetry & Scheduler** | Aggregates health, latency, cost, and confidence statistics; feeds back to Model‑Selector and Autoscaler. | Prometheus + Thanos, OpenTelemetry, custom metrics DB (ClickHouse) |
+| **6. Confidence Engine** | Wraps model output with uncertainty estimates (e.g., Monte‑Carlo dropout, deep ensembles, temperature scaling). Returns a confidence score and a “fallback” flag. | PyTorch Lightning, TensorFlow Probability, ONNX‑compatible plugins |
+| **7. Budget Controller** | Enforces per‑request and global budgets (cost, latency, GPU quota). Can abort, down‑sample, or switch to cheaper models on the fly. | Token‑bucket limiter, Knative autoscaling, Spot‑instance manager |
+| **8. Result Aggregator** | Merges responses from multiple workers (if ensemble) using weighted voting based on confidence. Sends final answer back to client. | gRPC streaming, async futures, protobuf |
+
+---
+
+### 1. Dynamic Model Selection
+
+1. **Feature extraction** – request size, domain tags, required latency, max‑cost, desired confidence.
+2. **Policy lookup** – OPA rules map features → candidate model set (e.g., `large‑LLM` for high‑confidence, `distil‑BERT` for low‑cost).
+3. **Bandit‑style exploration** – a contextual multi‑armed bandit (UCB/Thompson) continuously updates expected utility = *confidence / (latency·cost)* for each model under current load.
+4. **Fallback path** – if primary model exceeds budget, selector automatically adds a cheaper backup model; the Confidence Engine can trigger the fallback mid‑inference.
+
+### 2. Budget Control
+
+* **Per‑request token bucket** – decrements on each inference token (GPU‑ms, API‑cost). Rejects when empty.
+* **Global quota manager** – caps total GPU hours; triggers autoscaling or switches to spot instances.
+* **Latency SLA monitor** – if 95‑pctile latency > target, the Scheduler reduces batch size or swaps to a faster model.
+
+### 3. Confidence Evaluation
+
+* **Primary** – model‑intrinsic probability (softmax) calibrated with temperature scaling.
+* **Secondary** – ensemble variance or MC‑dropout variance → confidence score `c ∈ [0,1]`.
+* **Decision rule** – if `c < τ` (configurable per‑budget), request is re‑routed to a higher‑capacity model or returned with “low‑confidence” flag.
+
+### 4. Fault Tolerance
+
+| Failure | Mitigation |
+|---------|------------|
+| Worker crash | K8s pod restart + health‑check removal from service registry |
+| Model version corruption | Immutable container images; roll‑back via canary deployment |
+| Network partition | Ingress router retries with exponential back‑off; fallback to local cache |
+| Metric loss | Redundant Prometheus scrapers; write‑ahead log for Telemetry Service |
+
+### 5. Optimization Loop (continuous)
+
+1. **Collect** latency, cost, confidence, error‑rate per inference.
+2. **Update** bandit rewards and OPA policies.
+3. **Retrain** calibration layers (temperature, ensemble weights) nightly.
+4. **Re‑balance** replica counts via K8s HPA based on observed utilization.
+
+---
+
+**Result:** A modular, Kubernetes‑native stack that dynamically picks the cheapest model that can meet a client‑specified confidence and latency budget, automatically falls back on failures, and continuously learns to improve utility while staying within cost constraints."
+C02,complex,"Design and optimize a fault-tolerant distributed AI inference architecture with dynamic model selection, budget control and confidence evaluation.",fixed_baseline,unverified,openai/gpt-oss-120b,5087.84,2160,1,,,0,0,,0.98,True,ai_rubric,"The answer thoroughly addresses all required criteria—dynamic routing, budget enforcement, confidence evaluation, fallback mechanisms, and fault tolerance—providing concrete design elements, algorithms, and implementation options. No major gaps or factual errors detected.",2575,,"Below is a **complete reference design** for a fault‑tolerant, distributed AI‑inference platform that can
+
+* **select the “best” model at run‑time** (size, latency, accuracy, cost, hardware availability)  
+* **stay inside a user‑defined budget** (money, latency, GPU‑hours, energy)  
+* **expose a confidence/uncertainty score** for every prediction so downstream services can decide whether to accept, re‑route or request a human‑in‑the‑loop review.  
+
+The design is broken into logical layers, each with concrete implementation options, algorithms, and optimisation knobs. Feel free to cherry‑pick pieces that match your stack (Kubernetes, AWS, GCP, on‑prem, etc.).
+
+---
+
+## 1. High‑Level Architecture Overview  
+
+```
++-------------------+      +-------------------+      +-------------------+
+|   Client / API    | ---> |   Ingress Router  | ---> |   Request Broker  |
++-------------------+      +-------------------+      +-------------------+
+                                   |                         |
+                                   | (dispatch)              |
+                                   v                         v
++-------------------+      +-------------------+      +-------------------+
+|   Model Selector  | ---> |   Model Pool      | ---> |   Inference Workers|
++-------------------+      +-------------------+      +-------------------+
+                                   ^                         ^
+                                   | (feedback)               | (results)
+                                   |                         |
++-------------------+      +-------------------+      +-------------------+
+|   Telemetry &    | <--- |   Budget Engine   | <--- |   Confidence Eval |
+|   Monitoring     |      +-------------------+      +-------------------+
++-------------------+
+```
+
+* **Client / API** – REST/gRPC/WebSocket entry point used by downstream services or end‑users.  
+* **Ingress Router** – Handles TLS termination, rate‑limiting, authentication, and can perform cheap “pre‑filtering” (e.g., language detection).  
+* **Request Broker** – A durable, ordered queue (Kafka, Pulsar, SQS, or NATS JetStream) that guarantees at‑least‑once delivery and enables back‑pressure.  
+* **Model Selector** – Stateless micro‑service that decides **which model version** (or ensemble) should serve the request, based on request metadata, current system state, and budget constraints.  
+* **Model Pool** – Registry of all available model artefacts (container images, ONNX files, TensorRT engines, etc.) together with their **metadata** (size, latency, accuracy, cost, hardware requirements).  
+* **Inference Workers** – Autoscaling compute pods (GPU, CPU, TPU, FPGA) that load the selected model and run the inference. Workers are **stateless** – they can be killed/restarted without losing correctness.  
+* **Confidence Evaluator** – Runs after inference (or in‑line) and produces a calibrated confidence/uncertainty score (e.g., softmax max, temperature scaling, MC‑Dropout, Deep Ensembles, or conformal prediction).  
+* **Budget Engine** – Continuously tracks per‑tenant / per‑request budgets (money, latency SLA, GPU‑hour quotas) and feeds back to the Model Selector.  
+* **Telemetry & Monitoring** – Centralised observability (metrics, logs, traces) that feeds the **self‑healing** loop (circuit breakers, replica management, model retraining triggers).
+
+---
+
+## 2. Core Design Pillars  
+
+| Pillar | Goal | Key Techniques |
+|--------|------|----------------|
+| **Fault Tolerance** | No single point of failure; graceful degradation | • Redundant request brokers (Kafka replication) <br>• Stateless workers + health‑checks <br>• Circuit‑breaker & bulkhead patterns <br>• Automatic retry with exponential back‑off <br>• Model version roll‑out canarying |
+| **Dynamic Model Selection** | Choose the cheapest model that meets the required confidence/latency | • Multi‑armed bandit (UCB/Thompson) per tenant <br>• Rule‑based fallback (size → latency → cost) <br>• Real‑time performance matrix (latency, GPU‑util) <br>• A/B testing harness |
+| **Budget Control** | Enforce monetary, latency, and resource quotas | • Token‑bucket per‑tenant budget <br>• Cost model: $ per GPU‑hour + $ per inference token <br>• SLA‑aware scheduler (deadline‑aware) <br>• Adaptive throttling / request rejection |
+| **Confidence Evaluation** | Provide calibrated uncertainty for downstream decisions | • Temperature scaling (post‑hoc) <br>• Monte‑Carlo Dropout (N forward passes) <br>• Deep Ensembles (multiple models) <br>• Conformal prediction intervals <br>• Calibration drift detection |
+| **Scalability** | Seamlessly handle spikes and long‑tail workloads | • Horizontal pod autoscaling (HPA) on GPU utilisation <br>• Queue‑based back‑pressure <br>• Spot‑instance fallback for cost reduction <br>• Model‑sharding (Mixture‑of‑Experts) |
+| **Observability & Self‑Healing** | Detect and recover from anomalies quickly | • Prometheus + Grafana dashboards (latency, error‑rate, confidence distribution) <br>• OpenTelemetry traces across all services <br>• Anomaly detection on latency/confidence histograms <br>• Auto‑restart / scale‑down of unhealthy workers |
+| **Security & Governance** | Protect data, enforce policy, audit usage | • mTLS between services <br>• Token‑based auth (OAuth2/JWT) with per‑tenant quotas <br>• Model artefact signing (cosign) <br>• Auditable logs for every inference (who, when, model, cost) |
+
+---
+
+## 3. Detailed Component Design  
+
+### 3.1 Model Pool & Metadata Store  
+
+| Item | Description | Implementation |
+|------|-------------|----------------|
+| **Artefact Store** | Immutable storage of model binaries (Docker image, ONNX, TensorRT, etc.) | S3 / GCS / Azure Blob + versioned bucket |
+| **Metadata DB** | For each model version `M_i`: <br>• `size_bytes` <br>• `flops` <br>• `latency_target_ms` <br>• `accuracy_on_validation` <br>• `cost_per_inference_usd` <br>• `hardware_req` (GPU type, VRAM) <br>• `confidence_calibrator` (type) | PostgreSQL + JSONB, or DynamoDB with GSI on `hardware_req` |
+| **Performance Matrix** | Real‑time observed latency & error‑rate per worker type (GPU‑A100, T4, CPU) | Time‑series DB (Prometheus remote‑write) + rolling averages |
+| **Model Registry API** | CRUD + search (by latency, cost, accuracy) | FastAPI + OpenAPI spec |
+
+### 3.2 Request Broker  
+
+* **Durable Queue** – Kafka with `replication.factor=3`, `min.insync.replicas=2`.  
+* **Topic per tenant** (optional) to isolate quota enforcement.  
+* **Message schema** (Avro/ProtoBuf):  
+
+```proto
+message InferenceRequest {
+  string request_id = 1;
+  string tenant_id   = 2;
+  bytes  payload     = 3;   // e.g., serialized input tensor or JSON
+  map<string, string> metadata = 4; // e.g., language, device, priority
+  uint64 budget_token = 5; // optional token from Budget Engine
+}
+```
+
+* **Exactly‑once processing** – Use Kafka transactions: the Model Selector consumes, produces a “dispatch” record, and commits only after the worker acknowledges success.
+
+### 3.3 Model Selector  
+
+#### 3.3.1 Decision Flow  
+
+```
+1. Pull request from broker
+2. Look up tenant budget (Budget Engine)
+3. Extract request features (size, language, priority)
+4. Query Performance Matrix for current latency per model/hardware
+5. Filter models that satisfy:
+      latency <= SLA_deadline - safety_margin
+      cost_per_inference <= remaining_budget
+6. Rank remaining models by a utility function:
+      U = α * accuracy - β * cost - γ * latency
+   (α,β,γ are tenant‑specific policy weights)
+7. If top‑U < confidence_threshold → fallback to higher‑accuracy model or reject
+8. Emit dispatch record: {request_id, model_id, worker_type}
+```
+
+#### 3.3.2 Algorithms  
+
+| Algorithm | When to Use | Pros | Cons |
+|-----------|-------------|------|------|
+| **Rule‑Based** (hard thresholds) | Low‑traffic, deterministic SLAs | Simple, easy to audit | Not adaptive |
+| **Contextual Multi‑Armed Bandit (CMAB)** | High‑traffic, heterogeneous workloads | Learns optimal model per context (e.g., language, input length) | Needs exploration budget |
+| **Reinforcement Learning Scheduler** |"
