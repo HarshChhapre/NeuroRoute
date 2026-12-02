@@ -89,7 +89,12 @@ class NeuroRouteEngine:
             self.history_store
         )
 
-    def process(self, query):
+    def process(
+            self,
+            query,
+            budget_manager=None,
+            use_cache=True
+    ):
 
         if not query.strip():
 
@@ -97,7 +102,8 @@ class NeuroRouteEngine:
 
         start_time = time.perf_counter()
 
-        budget_manager = BudgetManager()
+        if budget_manager is None:
+            budget_manager = BudgetManager()
 
         retrieval = self.executor.tools["retrieval"]
 
@@ -109,7 +115,7 @@ class NeuroRouteEngine:
         # Cache Lookup
         # ------------------------------------------
 
-        if ENABLE_RESPONSE_CACHE:
+        if ENABLE_RESPONSE_CACHE and use_cache:
 
             cached = self.cache.get(
                 query,
@@ -356,7 +362,7 @@ class NeuroRouteEngine:
 
         result["history_status"] = "disabled"
 
-        if self.history_store is not None:
+        if self.history_store is not None and use_cache:
 
             try:
 
@@ -386,7 +392,7 @@ class NeuroRouteEngine:
         # Cache Successful Verified Responses
         # ------------------------------------------
 
-        if ENABLE_RESPONSE_CACHE:
+        if ENABLE_RESPONSE_CACHE and use_cache:
 
             self.cache.put(
                 query,

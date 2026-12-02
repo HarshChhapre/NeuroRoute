@@ -148,7 +148,39 @@ benchmark results.
 - Budget utilization analytics
 - Deterministic budget and recovery testing
 
+## Multimodal Adaptive Inference
 
+NeuroRoute supports text, image, and audio inputs through a modality-aware orchestration layer.
+
+### Features
+
+- Automatic modality detection and file validation
+- Vision-based information extraction and OCR
+- Multilingual speech-to-text transcription
+- Dynamic graph generation using extracted multimodal evidence
+- Adaptive model selection and external tool invocation
+- Shared vision and text token accounting
+- Separate audio duration tracking
+- File-content-aware response caching using SHA-256
+- Confidence evaluation and adaptive escalation
+- Persistent execution analytics
+
+### Observed Live Performance
+
+| Operation | Latency | Token Usage |
+|---|---:|---:|
+| Vision extraction | 2115.18 ms | 939 |
+| Audio transcription | 1451.44 ms | Not reported |
+| End-to-end audio reasoning | 3978.40 ms | 1886 |
+| Cached audio reasoning | 6.12 ms | 0 |
+
+The repeated audio request demonstrated approximately 99.85% latency reduction and eliminated new model calls.
+
+These measurements represent individual live test runs, not aggregate benchmark results.
+
+### Current Limitations
+
+Multimodal preprocessing is orchestrated before adaptive text graph execution. The combined graph records both stages. Confidence evaluation assesses extracted evidence rather than independently verifying the original media. Audio processing is measured separately from text token consumption.
 ### User Interface
 
 - Interactive command-line interface (CLI)

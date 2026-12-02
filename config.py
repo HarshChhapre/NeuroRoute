@@ -90,3 +90,45 @@ EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 
 KEYWORD_RETRIEVAL_WEIGHT = 0.4
 SEMANTIC_RETRIEVAL_WEIGHT = 0.6
+
+# Multimodal inference configuration
+
+ENABLE_MULTIMODAL = True
+
+VISION_MODEL = MEDIUM_MODEL
+
+AUDIO_MODEL = "whisper-large-v3-turbo"
+
+ACCURATE_AUDIO_MODEL = "whisper-large-v3"
+
+VISION_MAX_TOKENS = 512
+
+MAX_IMAGE_SIZE_MB = 10
+
+MAX_IMAGE_DIMENSION = 1280
+
+MAX_AUDIO_SIZE_MB = 20
+
+SUPPORTED_IMAGE_FORMATS = (
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp"
+)
+
+SUPPORTED_AUDIO_FORMATS = (
+    ".wav",
+    ".mp3",
+    ".m4a",
+    ".flac",
+    ".ogg",
+    ".webm"
+)
+
+# Multimodal execution budgets
+
+VISION_TOTAL_TOKEN_RESERVE = 2048
+
+MAX_MULTIMODAL_CALLS = 1
+
+MAX_AUDIO_DURATION_SECONDS = 120
