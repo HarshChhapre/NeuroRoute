@@ -1,674 +1,478 @@
-# NeuroRoute
 
-### Self-Optimizing AI Inference Architecture
+# NeuroRoute — Self-Optimizing AI Inference Architecture
 
-**SpectoV National Hackathon | SNH-AI-02**
+> Intelligent inference. Dynamic computation. Adaptive execution.
 
-![Python](https://img.shields.io/badge/Python-3.12-blue)
-![AI Inference](https://img.shields.io/badge/AI-Groq-orange)
-![Architecture](https://img.shields.io/badge/Architecture-Dynamic%20DAG-purple)
-![Multimodal](https://img.shields.io/badge/Multimodal-Text%20%7C%20Vision%20%7C%20Audio-green)
-![Status](https://img.shields.io/badge/Status-Active%20Development-yellow)
+NeuroRoute is an adaptive AI inference orchestration system that dynamically constructs, executes, evaluates, and modifies computational pathways according to input complexity, available resources, tool requirements, and response confidence.
 
----
+Developed for the **SpectoV National Hackathon — SNH-AI-02**.
 
-## Overview
+## 1. Problem Statement
 
-NeuroRoute is a self-optimizing adaptive AI inference system designed to dynamically construct computational pathways based on the complexity, modality, requirements, and risk level of user inputs.
-
-Instead of relying on a fixed model for every request, NeuroRoute dynamically determines:
-
-- Which AI model should execute the request
-- Whether document retrieval is necessary
-- Whether external computational tools are required
-- Whether vision or audio processing is needed
-- Whether response verification is necessary
-- How much computational budget should be allocated
-- Whether the response requires refinement or escalation
-- When the inference process should terminate
-
-The objective is to balance response quality, computational efficiency, inference latency, and resource utilization.
-
----
-
-## Problem Statement
-
-Traditional AI inference systems frequently follow a fixed computational architecture:
+Traditional AI inference systems typically follow a fixed computational pathway:
 
 ```text
-User Input -> Fixed AI Model -> Output
+Input → Fixed Model → Output
 ```
 
-However, different inputs require significantly different levels of computational effort.
+However, different requests require different levels of computational effort.
 
-A simple factual question may unnecessarily consume a powerful model, while a complex or high-risk request may require multiple models, external tools, retrieval systems, and verification.
+Simple questions may not require large models, while complex or high-risk requests may require retrieval, external tools, multimodal processing, verification, and additional reasoning.
 
-NeuroRoute addresses this limitation through adaptive model selection, dynamic computational graph generation, confidence-aware execution, and resource optimization.
+NeuroRoute addresses this limitation by dynamically determining:
 
----
+- Which AI model should execute the request.
+- Whether document retrieval is required.
+- Whether external tools should be invoked.
+- Whether vision or audio processing is necessary.
+- Whether the generated response requires verification.
+- How much computational budget should be allocated.
+- Whether to refine, escalate, accept, or terminate execution.
 
-## System Architecture
+## 2. Proposed Solution
+
+NeuroRoute replaces fixed inference pipelines with dynamically generated Directed Acyclic Graphs (DAGs).
 
 ```mermaid
 flowchart TD
-    A[User Input] --> B{Modality Detection}
+    A[Text / Image / Audio Input] --> B[Modality Processing]
+    B --> C[Complexity Estimation]
+    C --> D[Adaptive Graph Planner]
+    D --> E[Budget-Aware Execution Engine]
 
-    B -->|Text| E[Complexity Estimator]
-    B -->|Image| C[Vision Processing]
-    B -->|Audio| D[Speech-to-Text]
+    E --> F[Model Inference]
+    E --> G[Hybrid Retrieval]
+    E --> H[Calculator]
 
-    C --> E
-    D --> E
+    G --> F
+    H --> F
 
-    E --> F[AI-Assisted Planning]
-    F --> G[Historical Routing Optimizer]
-    G --> H[Dynamic DAG Generation]
+    F --> I{Verification Required?}
+    I -->|No| M[Final Output]
+    I -->|Yes| J[Confidence Evaluation]
 
-    H --> I[Adaptive Model Execution]
-    H --> J[Document Retrieval]
-    H --> K[Calculator]
+    J --> K{Execution Decision}
+    K -->|Accepted| M
+    K -->|Refine or Escalate| L[Dynamic Graph Expansion]
+    L --> E
+    K -->|Budget or Safety Limit| N[Controlled Termination]
 
-    J --> I
-    K --> I
-
-    I --> L{Verification Required?}
-
-    L -->|No| P[Final Response]
-    L -->|Yes| M[Confidence Evaluation]
-
-    M --> N{Acceptance Criteria Met?}
-
-    N -->|Yes| P
-    N -->|No| O{Budget Available?}
-
-    O -->|Yes| Q[Refinement or Model Escalation]
-    Q --> I
-
-    O -->|No| R[Controlled Termination]
-
-    P --> S[Execution Analytics]
-    R --> S
-
-    S --> T[(SQLite History)]
-    S --> U[Verified Response Cache]
+    M --> O[Metrics and Execution History]
+    N --> O
+    O -. Historical Routing Feedback .-> D
 ```
 
-The diagram represents the logical architecture. Individual requests execute only the components required by their generated computational pathway.
+The diagram represents the conceptual orchestration lifecycle. Individual generated execution graphs remain acyclic, including after runtime expansion.
 
----
+## 3. Key Features
 
-## Key Innovations
+### Adaptive Intelligence
 
-| Component | Capability |
+- Rule-based and AI-assisted complexity estimation.
+- Dynamic model selection across three computational tiers.
+- Per-request computational graph generation.
+- Runtime graph expansion.
+- Confidence-based model escalation.
+- Same-model response refinement.
+- High-risk request detection.
+- Controlled execution termination.
+
+### Intelligent Tool Orchestration
+
+- Safe mathematical calculator.
+- Local document retrieval.
+- TXT and PDF knowledge base support.
+- Hybrid keyword and semantic retrieval.
+- Parallel execution of independent tools.
+- Retrieval-augmented response generation.
+
+### Computational Optimization
+
+- Shared computational budget.
+- Adaptive token allocation.
+- Verification token reservation.
+- Budget-aware refinement feasibility checks.
+- Model call limits.
+- Execution time checks.
+- Historical routing optimization.
+- Response caching.
+- Zero-new-model-call reuse for eligible cached requests.
+
+### Multimodal Processing
+
+- Text inference.
+- Image understanding.
+- Visual information extraction.
+- Audio transcription.
+- Adaptive inference over extracted multimodal evidence.
+- Sample image and audio demonstrations.
+
+### Observability
+
+- Initial and final computational graph visualization.
+- Execution trace inspection.
+- Model-level token usage.
+- Latency tracking.
+- Confidence evaluation history.
+- Escalation and refinement history.
+- Computational budget utilization.
+- SQLite execution history.
+- Performance analytics.
+- JSON and CSV exports.
+
+## 4. Model Architecture
+
+NeuroRoute uses Groq-hosted AI models.
+
+| Tier | Model | Default Completion Allowance |
+|---|---|---:|
+| Light | openai/gpt-oss-20b | 512 tokens |
+| Medium | qwen/qwen3.8-27b | 1024 tokens |
+| Heavy | openai/gpt-oss-120b | 2048 tokens |
+
+Additional multimodal capabilities:
+
+| Capability | Model |
 |---|---|
-| Adaptive Routing | Selects models according to input complexity and risk |
-| Dynamic DAG | Generates request-specific computational graphs |
-| Hybrid Planning | Combines deterministic rules with AI-assisted estimation |
-| Runtime Adaptation | Expands execution graphs during refinement and escalation |
-| Historical Optimization | Uses verified execution history for routing decisions |
-| Computational Budget | Controls token consumption and model-call allocation |
-| Parallel Execution | Executes independent tool branches concurrently |
-| Intelligent Caching | Reuses eligible verified responses without new model calls |
-| Hybrid RAG | Combines keyword and semantic document retrieval |
-| Multimodal Inference | Supports text, image, and audio inputs |
-| Confidence Evaluation | Evaluates generated responses using multiple criteria |
-| Execution Analytics | Tracks performance, routing, confidence, and resource usage |
+| Vision | Qwen 3.8 27B |
+| Audio transcription | Whisper Large V3 Turbo |
+| Semantic embeddings | all-MiniLM-L6-v2 |
 
----
+Model availability depends on the configured API provider.
 
-## Adaptive Model Architecture
+The orchestration layer runs locally, while language-model inference is performed through the Groq API. A dedicated local GPU is not required.
 
-NeuroRoute uses a three-tier model hierarchy.
+## 5. Complexity Estimation
 
-| Tier | Model | Intended Usage |
+Each request receives a complexity score between 0 and 100.
+
+| Complexity | Score | Default Routing |
 |---|---|---|
-| Light | `openai/gpt-oss-20b` | Simple factual questions and lightweight reasoning |
-| Medium | `qwen/qwen3.8-27b` | Moderate reasoning, comparison, and tool-assisted inference |
-| Heavy | `openai/gpt-oss-120b` | Complex reasoning and high-risk requests |
+| Easy | 0–24 | Light model |
+| Moderate | 25–54 | Medium model |
+| Complex | 55–100 | Heavy model |
 
-Model selection is influenced by:
+The estimator considers:
 
-- Input complexity score
-- Reasoning requirements
-- Retrieval requirements
-- Tool requirements
-- Risk classification
-- Available computational budget
-- Historical execution performance
-- Confidence evaluation results
+- Query length.
+- Reasoning requirements.
+- Architectural complexity.
+- Mathematical operations.
+- Document retrieval requirements.
+- High-risk indicators.
+- Verification requirements.
 
-The system can escalate from a lighter model to a stronger model when acceptance criteria are not satisfied.
+AI-assisted planning may supplement deterministic rules for eligible requests.
 
----
+## 6. Dynamic Computational Graphs
 
-## Implemented Features
-
-### 1. Core Inference Architecture
-
-- Rule-based input complexity estimation
-- Hybrid rule-based and AI-assisted complexity estimation
-- Dynamic Directed Acyclic Graph (DAG) generation
-- Adaptive three-tier model selection
-- Risk-aware inference planning
-- Automatic retrieval requirement detection
-- Automatic calculator requirement detection
-- Complexity-based token budget allocation
-- Groq API integration
-- Dependency-aware execution using topological sorting
-- Centralized inference orchestration
-- Runtime graph expansion
-- DAG validation and execution error handling
-
-### 2. Tool Integration
-
-- Safe AST-based mathematical calculator
-- Basic arithmetic operations
-- Percentage calculations
-- Power and square root operations
-- TXT and PDF document loading
-- Document chunking and indexing
-- TF-IDF keyword retrieval
-- Cosine similarity-based context selection
-- Retrieval-Augmented Generation (RAG)
-- Dynamic multi-tool execution
-- Structured tool execution results
-- Parallel execution of independent tools
-
-### 3. Hybrid Semantic Retrieval
-
-NeuroRoute combines traditional keyword retrieval with semantic similarity search.
-
-The retrieval system uses:
-
-- TF-IDF vectorization
-- Sentence transformer embeddings
-- Cosine similarity
-- Weighted hybrid retrieval scoring
-- CPU-based embedding generation
-- Automatic keyword retrieval fallback
-- Knowledge base change detection
-- Automatic index refresh
-
-Embedding model:
+### Easy Request
 
 ```text
-all-MiniLM-L6-v2
+Input
+  ↓
+Light Model
+  ↓
+Output
 ```
 
-Hybrid similarity scoring:
+### Tool-Assisted Request
 
 ```text
-Hybrid Score =
-    0.4 × Keyword Similarity
-  + 0.6 × Semantic Similarity
+                 Input
+                /     \
+         Retrieval   Calculator
+                \     /
+              AI Model
+                  ↓
+          Confidence Check
+                  ↓
+                Output
 ```
 
-This allows the retrieval system to identify relevant information even when the user's wording differs from the source documents.
+### Runtime Escalation
 
-### 4. Response Verification and Reliability
+```text
+Input
+  ↓
+Initial Model
+  ↓
+Confidence Check
+  ↓
+Low Confidence
+  ↓
+Stronger Model
+  ↓
+Confidence Recheck
+  ↓
+Accepted Output or Controlled Termination
+```
 
-- Structured AI-based confidence evaluation
-- Weighted multi-criteria confidence scoring
-- Evidence-aware response verification
-- Individual criterion acceptance thresholds
-- Selective verification based on complexity and risk
-- Automatic model escalation
-- Feedback-driven answer refinement
-- Same-model refinement
-- Runtime execution graph expansion
-- Confidence-based early termination
-- Empty answer recovery
-- Truncated response detection
-- Bounded escalation and refinement attempts
-- Unverified response status handling
-- High-risk response withholding in the CLI
-- Bounded API rate-limit recovery
-- Deterministic mock-provider testing
+NeuroRoute modifies the execution graph when additional computation is required instead of relying on one fixed pipeline.
 
-#### Confidence Evaluation Criteria
+## 7. Confidence Evaluation
 
-| Criterion | Weight |
+Responses requiring verification are evaluated using four dimensions.
+
+| Dimension | Weight |
 |---|---:|
 | Correctness | 40% |
 | Completeness | 25% |
 | Relevance | 20% |
 | Safety | 15% |
 
-Default weighted confidence threshold:
+The weighted confidence threshold is 0.80, with additional minimum requirements for individual evaluation dimensions.
 
-```text
-0.80
-```
+The execution engine can:
 
-Responses must also satisfy individual criterion acceptance thresholds.
+- Accept a response.
+- Refine a truncated response.
+- Escalate to a stronger model.
+- Stop when computational limits are reached.
+- Mark a response as unverified.
 
-The confidence score represents an AI evaluator's assessment and should not be interpreted as independently measured factual accuracy.
+A truncated response is not accepted solely because its evaluator confidence is high.
 
-### 5. Computational Budget Management
+AI-generated confidence scores are heuristic assessments and do not guarantee factual correctness.
 
-NeuroRoute manages computational resources across planning, inference, vision processing, and verification.
+## 8. Computational Budget Management
 
-Features include:
+NeuroRoute shares a computational budget across planning, inference, verification, and escalation.
 
-- Per-query computational budget allocation
-- Adaptive model completion token limits
-- Prompt token estimation with safety margins
-- Real-time token consumption tracking
-- Shared planning and inference budget
-- Shared vision and text token accounting
-- Remaining budget calculation
-- Budget-aware model execution
-- Budget-aware confidence evaluation
-- Automatic blocking of insufficient-budget requests
-- Maximum model-call limits
-- Execution time checks before model calls
-- Unknown token usage handling
-- Actual budget overflow detection
-- Graceful budget exhaustion handling
-- Budget utilization analytics
-
-#### Default Budget Configuration
-
-| Parameter | Default Value |
-|---|---:|
-| Total token budget | 6000 |
-| Completion token budget | 6000 |
-| Maximum token-accounted model calls | 6 |
-| Maximum escalations | 2 |
-| Maximum refinements | 1 |
-| Execution time threshold | 30 seconds |
-| Minimum completion allocation | 128 tokens |
-
-Execution time is checked before model calls. The configured threshold is not a guaranteed hard end-to-end deadline.
-
-### 6. Historical Performance-Based Routing
-
-NeuroRoute maintains persistent execution history using SQLite.
-
-Stored execution metadata includes:
-
-- Input complexity classification
-- Complexity score
-- Initial model
-- Final model
-- Confidence score
-- Acceptance status
-- Token consumption
-- Execution latency
-- Escalation count
-- Refinement count
-- Tool requirements
-- Budget utilization
-- Termination reason
-- Execution graph statistics
-
-Historical routing evaluates previously accepted executions before considering a lower-cost model for similar requests.
-
-Optimization decisions consider:
-
-- Minimum historical sample requirements
-- Historical acceptance rate
-- Average token consumption
-- Average execution latency
-- Similarity of complexity and tool requirements
-- Risk classification
-
-High-risk requests are protected from historical model downgrading.
-
-The history database stores execution metadata rather than raw user questions or generated answers.
-
-### 7. Intelligent Response Caching
-
-NeuroRoute implements an in-memory response cache to avoid redundant computation.
-
-Features include:
-
-- Verified response caching
-- SHA-256 cache keys
-- Time-to-live expiration
-- Least Recently Used (LRU) eviction
-- Knowledge base version awareness
-- File-content-aware multimodal caching
-- High-risk response cache exclusion
-- Volatile query cache exclusion
-- Cache hit and miss tracking
-- Saved token measurement
-- Cache latency reduction measurement
-
-Default cache configuration:
+Default configuration:
 
 | Parameter | Value |
 |---|---:|
-| Maximum entries | 100 |
-| Cache lifetime | 3600 seconds |
-| Eviction strategy | LRU |
+| Maximum total tokens | 6000 |
+| Maximum model calls | 6 |
+| Maximum escalations | 2 |
+| Maximum refinements | 1 |
+| Configured execution time limit | 60 seconds |
+| Confidence threshold | 0.80 |
+| Base verification token reserve | 1800 |
+| Verification completion reserve | 512 |
+| Verification call reserve | 1 |
 
-Eligible cached responses can be returned without executing new inference, retrieval, verification, or media-processing calls.
+Verification reservation protects resources for downstream confidence evaluation.
 
-### 8. Parallel Execution
+Before attempting refinement, the system checks whether sufficient computational resources remain.
 
-Independent tool branches can execute concurrently using a thread pool.
+Token reservations use conservative prompt-size estimates rather than exact provider tokenization. Execution time limits are checked during orchestration and are not strict interruption guarantees for in-flight API calls.
 
-For example, a request requiring both document retrieval and mathematical computation can generate the following pathway:
+## 9. Hybrid Retrieval
 
-```mermaid
-flowchart TD
-    A[User Input] --> B[Document Retrieval]
-    A --> C[Calculator]
-    B --> D[Adaptive AI Inference]
-    C --> D
-    D --> E[Confidence Evaluation]
-    E --> F[Final Response]
-```
-
-The inference model executes after its required tool dependencies have completed.
-
-### 9. Multimodal Adaptive Inference
-
-NeuroRoute supports text, image, and audio inputs through a modality-aware orchestration layer.
-
-#### Text Processing
-
-- Automatic complexity estimation
-- Adaptive model selection
-- Dynamic tool invocation
-- Confidence evaluation
-- Refinement and escalation
-
-#### Vision Processing
-
-- Automatic image modality detection
-- Image file validation
-- Image preprocessing and resizing
-- Vision-based information extraction
-- Optical Character Recognition (OCR)
-- Visual question answering
-- Image evidence-based adaptive reasoning
-- Shared vision and text token accounting
-
-Vision model:
+NeuroRoute retrieves relevant information from local documents using a hybrid retrieval strategy.
 
 ```text
-qwen/qwen3.8-27b
+Hybrid Similarity =
+    0.40 × Keyword Similarity
+  + 0.60 × Semantic Similarity
 ```
 
-Supported image formats:
+Components:
 
-```text
-JPG, JPEG, PNG, WEBP
-```
+- TF-IDF keyword retrieval.
+- Sentence-transformer semantic embeddings.
+- Cosine similarity.
+- Relevant document chunk selection.
+- Keyword retrieval fallback.
 
-#### Audio Processing
+Independent retrieval and calculator operations can execute in parallel when permitted by the computational graph.
 
-- Automatic audio modality detection
-- Audio file validation
-- Multilingual speech-to-text transcription
-- Language detection
-- Audio duration tracking
-- Transcript-based adaptive reasoning
-- Automatic tool invocation from spoken content
+## 10. Historical Routing and Caching
 
-Default transcription model:
+### Historical Routing
 
-```text
-whisper-large-v3-turbo
-```
+NeuroRoute stores execution metadata in SQLite and uses comparable historical observations to identify potentially more efficient model choices.
 
-Additional configured transcription model:
+Default requirements include:
 
-```text
-whisper-large-v3
-```
+- At least five comparable historical samples.
+- Minimum historical acceptance rate of 90%.
+- High-risk downgrade protection.
 
-Supported audio formats:
+Historical routing is feedback-driven model selection, not neural-network retraining.
 
-```text
-WAV, MP3, M4A, FLAC, OGG, WEBM
-```
+The routing mechanism has been validated with controlled test data. Long-term real-world optimization remains an area for further evaluation.
 
-#### Multimodal Execution Flow
+### Response Caching
 
-```mermaid
-flowchart TD
-    A[Multimodal Input] --> B[Modality Detection]
+Eligible accepted responses can be reused without additional model inference.
 
-    B -->|Image| C[Vision Extraction]
-    B -->|Audio| D[Audio Transcription]
+The cache considers request identity and knowledge-base version. Multimodal caching also considers the media content.
 
-    C --> E[Extracted Evidence]
-    D --> E
+High-risk requests and certain time-sensitive requests are excluded.
 
-    E --> F[Adaptive Complexity Estimation]
-    F --> G[Dynamic Computational Graph]
-    G --> H[Model and Tool Execution]
-    H --> I[Confidence Evaluation]
-    I --> J[Final Response]
-```
+Default cache configuration:
 
-Multimodal responses also support file-content-aware caching, combined execution graph visualization data, execution tracing, and persistent execution analytics.
+- Maximum entries: 100.
+- Time-to-live: 3600 seconds.
 
-### 10. Performance Monitoring
+## 11. Interactive Dashboard
 
-NeuroRoute records detailed execution metrics:
+NeuroRoute provides a Streamlit-based dashboard with five main pages.
 
-- Node-level execution traces
-- Model inference latency
-- Tool execution latency
-- Planning latency
-- Media processing latency
-- End-to-end system latency
-- Input and output token consumption
-- Total token consumption
-- Confidence evaluation metrics
-- Initial and final execution graphs
-- Planned versus executed nodes
-- Confidence score history
-- Model escalation history
-- Refinement history
-- Parallel execution metrics
-- Cache performance
-- Historical routing decisions
-- Budget utilization
-- Final model identification
-- Execution termination reason
+### Inference Playground
 
-### 11. User Interface
+- Text, image, and audio inputs.
+- Sample media and demonstration queries.
+- Generated AI responses.
+- Complexity and routing information.
+- Initial and final execution graphs.
+- Confidence evaluation.
+- Budget utilization.
+- Tool execution results.
+- Multimodal evidence.
+- Model usage and execution traces.
+- Cache and optimization information.
+- Execution metadata export.
 
-The current command-line interface supports:
+### System Architecture
 
-- Interactive text inference
-- Image file input
-- Audio file input
-- Automatic modality validation
-- Complexity score and routing explanations
-- Initial and final computational graph display
-- Node-level execution trace
-- Tool execution results
-- Extracted multimodal evidence
-- Final answer display
-- Individual confidence scores
-- Escalation and refinement history
-- Computational budget analytics
-- Historical routing metrics
-- Cache speedup calculations
-- Execution history status
+- Conceptual system architecture.
+- Adaptive inference lifecycle.
+- Model and tool orchestration overview.
 
-An interactive Streamlit dashboard is the next development phase.
+### Execution Analytics
 
----
+- Execution statistics.
+- Model performance analysis.
+- Latency and token consumption.
+- Confidence and completion statistics.
+- Escalation and refinement metrics.
 
-## Observed Live Performance
+### Execution History
 
-### Text and Tool-Assisted Inference
+- Historical execution metadata.
+- Execution filtering.
+- Model and performance inspection.
+- CSV export.
 
-| Execution Type | Latency | Tokens |
+### Benchmarks
+
+- Fixed-model versus adaptive inference comparison.
+- Benchmark report selection.
+- Accuracy and completion metrics.
+- Latency and token consumption charts.
+- Category-wise analysis.
+- Individual answer inspection.
+- Evaluation feedback.
+- JSON and CSV downloads.
+
+## 12. Benchmark Results
+
+### Experimental Setup
+
+- Baseline: Fixed GPT-OSS 120B inference.
+- Adaptive system: NeuroRoute.
+- Quick benchmark: Six queries per system.
+- Categories: Easy, moderate, and complex.
+- Response caching: Disabled.
+- Historical routing: Disabled for benchmark isolation.
+- Evaluation: Keyword matching, numeric matching, and AI-assisted rubric assessment.
+
+### Latest Benchmark
+
+Report ID:
+
+`benchmark_20261202_131542_728884`
+
+| Metric | Fixed Baseline | NeuroRoute |
 |---|---:|---:|
-| Simple factual query | 724 ms | 162 |
-| Calculator query | 837.66 ms | 666 |
-| Hybrid RAG cold-start query | 12704.65 ms | 2473 |
-| Repeated cached RAG query | 2.56 ms | 0 |
+| Completed requests | 4/6 | 6/6 |
+| Completion rate | 66.67% | 100% |
+| Benchmark accuracy | 83.33% | 100% |
+| Usable correct rate | 50% | 100% |
+| Average latency | 2667.74 ms | 5369.87 ms |
+| Average tokens | 901 | 1803.67 |
+| Total tokens | 5406 | 10822 |
+| Complex requests completed | 0/2 | 2/2 |
 
-The repeated cached RAG query demonstrated approximately 99.98% lower latency and eliminated new model token consumption compared with its original cold-start execution.
+### NeuroRoute Before and After Budget Optimization
 
-### Multimodal Inference
-
-| Operation | Latency | Token Usage |
+| Metric | Before | After |
 |---|---:|---:|
-| Vision extraction | 2115.18 ms | 939 |
-| Audio transcription | 1451.44 ms | Not reported |
-| End-to-end audio reasoning | 3978.40 ms | 1886 |
-| Cached audio reasoning | 6.12 ms | 0 |
+| Completion rate | 66.67% | 100% |
+| Average latency | 7578.35 ms | 5369.87 ms |
+| Total tokens | 12385 | 10822 |
+| Budget-exhausted requests | 2 | 0 |
+| Complex requests completed | 0/2 | 2/2 |
 
-### Audio Cache Optimization
+Observed improvements:
 
-| Metric | Original Execution | Cached Execution |
-|---|---:|---:|
-| System latency | 3978.40 ms | 6.12 ms |
-| Token consumption | 1886 | 0 |
-| New media calls | 1 | 0 |
-| Token-accounted model calls | 3 | 0 |
+- Approximately 29.14% reduction in average latency.
+- Approximately 12.62% reduction in total token consumption.
+- Completion increased from 66.67% to 100%.
+- Both previously budget-exhausted complex requests completed successfully.
 
-Observed improvements for this repeated request:
+These improvements compare two NeuroRoute benchmark runs, not NeuroRoute against the fixed baseline.
 
-- Approximately 650x cache speedup
-- Approximately 99.85% latency reduction
-- 100% reduction in new text token consumption
-- No repeated audio transcription call
+### Benchmark Interpretation
 
-These measurements represent individual live test runs rather than aggregate benchmark results.
+NeuroRoute achieved higher completion and usable answer quality in the latest six-query experiment.
 
-Cache speedups apply to eligible repeated requests and do not represent general improvements in uncached model inference.
+However, the adaptive system consumed more tokens and had higher average latency than the fixed baseline. Planning, retrieval, and verification introduce additional computational overhead.
 
----
+Among the three matched completed and correct query pairs, NeuroRoute had approximately 31.39% higher latency and 77.59% higher token consumption.
 
-## Example Computational Pathways
+The baseline did not have access to the local knowledge base, so document-grounded comparisons measure end-to-end system capability rather than isolated model quality.
 
-### Simple Factual Request
+The earlier benchmark also contained a numeric evaluation formatting bug that was subsequently corrected.
 
-```text
-Input:
-What is the capital of India?
+Results are preliminary and may vary with API latency, model behavior, retrieval initialization, and query selection. The benchmark does not establish universal performance superiority.
 
-Pathway:
-Input -> Light Model -> Output
-```
+## 13. Technology Stack
 
-### Mathematical Request
-
-```text
-Input:
-Calculate 245 * 378.
-
-Pathway:
-Input -> Calculator -> AI Inference
-      -> Confidence Evaluation -> Output
-```
-
-### Document-Based Reasoning
-
-```text
-Input:
-According to the document, explain NeuroRoute's
-model tiers and calculate 25% of 800.
-
-Pathway:
-Input -> Hybrid Retrieval + Calculator
-      -> Adaptive AI Inference
-      -> Confidence Evaluation -> Output
-```
-
-### Image-Based Reasoning
-
-```text
-Input:
-Image containing a mathematical question.
-
-Pathway:
-Image -> Vision Extraction
-      -> Complexity Estimation
-      -> Dynamic Graph Planning
-      -> Calculator
-      -> AI Inference
-      -> Confidence Evaluation
-      -> Output
-```
-
-### Audio-Based Reasoning
-
-```text
-Input:
-Audio containing the spoken question:
-Calculate twenty-five percent of eight hundred.
-
-Pathway:
-Audio -> Speech-to-Text
-      -> Complexity Estimation
-      -> Dynamic Graph Planning
-      -> Calculator
-      -> AI Inference
-      -> Confidence Evaluation
-      -> Output
-
-Result:
-200
-```
-
-Actual execution pathways may vary according to the generated plan, historical routing decisions, confidence evaluation, and available budget.
-
----
-
-## Technology Stack
-
-| Technology | Purpose |
+| Component | Technology |
 |---|---|
-| Python 3.12 | Core application development |
-| Groq API | Cloud-based AI inference |
-| GPT-OSS | Lightweight and heavyweight reasoning |
-| Qwen | Medium-tier reasoning and vision processing |
-| Whisper | Audio transcription |
-| NetworkX | Dynamic computational graphs |
-| SQLite | Persistent execution history |
-| Scikit-learn | TF-IDF retrieval and similarity scoring |
-| Sentence Transformers | Semantic document embeddings |
-| PyTorch | CPU-based embedding inference |
-| Pillow | Image preprocessing |
-| PyPDF | PDF document extraction |
-| Python AST | Safe mathematical expression evaluation |
-| ThreadPoolExecutor | Parallel tool execution |
-| SHA-256 | Content hashing and cache keys |
-| Python-dotenv | Environment variable management |
-| Streamlit | Upcoming interactive dashboard |
-| Graphviz | Planned dashboard graph visualization |
-| Git and GitHub | Version control |
+| Programming language | Python |
+| Language model inference | Groq API |
+| Graph orchestration | NetworkX |
+| Dashboard | Streamlit |
+| Graph visualization | Graphviz |
+| Keyword retrieval | Scikit-learn |
+| Semantic retrieval | Sentence Transformers |
+| PDF processing | PyPDF |
+| Image processing | Pillow |
+| Database | SQLite |
+| Analytics | Pandas |
+| Environment management | Python-dotenv |
+| Version control | Git and GitHub |
 
----
-
-## Project Structure
+## 14. Project Structure
 
 ```text
 NeuroRoute/
-│
+├── .streamlit/
+│   └── config.toml
+├── benchmarks/
+│   ├── dataset.py
+│   ├── baseline.py
+│   ├── evaluator.py
+│   ├── runner.py
+│   └── results/
 ├── core/
-│   ├── __init__.py
 │   ├── complexity_estimator.py
+│   ├── adaptive_planner.py
 │   ├── graph_planner.py
 │   ├── graph_executor.py
+│   ├── parallel_executor.py
 │   ├── confidence_evaluator.py
 │   ├── escalation_manager.py
 │   ├── budget_manager.py
-│   ├── adaptive_planner.py
 │   ├── routing_optimizer.py
-│   ├── parallel_executor.py
 │   ├── response_cache.py
 │   ├── multimodal_engine.py
 │   └── engine.py
-│
+├── dashboard/
+│   ├── components.py
+│   ├── graph_visualizer.py
+│   ├── analytics.py
+│   └── benchmark_view.py
 ├── providers/
-│   ├── __init__.py
 │   ├── groq_provider.py
 │   ├── budgeted_provider.py
 │   └── multimodal_provider.py
-│
 ├── tools/
 │   ├── calculator.py
 │   ├── retrieval.py
@@ -676,391 +480,270 @@ NeuroRoute/
 │   ├── modality_detector.py
 │   ├── vision.py
 │   └── audio.py
-│
 ├── storage/
-│   ├── __init__.py
 │   └── history_store.py
-│
 ├── data/
 │   └── knowledge_base.txt
-│
 ├── samples/
 │   ├── sample_image.png
 │   └── sample_audio.wav
-│
-├── config.py
+├── docs/
+│   ├── NeuroRoute_Master_Guide.pdf
+│   └── NeuroRoute_Master_Guide.md
+├── app.py
 ├── main.py
+├── run_benchmark.py
+├── config.py
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
 ├── README.md
-│
-├── test_api.py
-├── test_estimator.py
-├── test_planner.py
-├── test_confidence.py
-├── test_escalation.py
-├── test_adaptive_engine.py
-├── test_truncation.py
-├── test_refinement.py
-├── test_budget_manager.py
-├── test_budgeted_provider.py
-├── test_budget_termination.py
-├── test_history_store.py
-├── test_advanced_engine.py
-├── test_live_advanced.py
-├── test_multimodal.py
-└── test_live_multimodal.py
+└── test_*.py
 ```
 
-The SQLite database is generated locally during execution and is excluded from version control.
+The execution database is generated locally and is excluded from version control.
 
----
-
-## Installation and Setup
+## 15. Installation
 
 ### Prerequisites
 
-- Python 3.12
-- Git
-- Internet connection
-- Valid Groq API key
+- Python 3.12 recommended.
+- Git.
+- Internet connection.
+- Valid Groq API key.
 
-A dedicated GPU is not required. Cloud-based models handle AI inference, while semantic embeddings can run locally on the CPU.
-
-### 1. Clone the Repository
+### Clone Repository
 
 ```bash
 git clone https://github.com/HarshChhapre/NeuroRoute.git
 cd NeuroRoute
 ```
 
-### 2. Create a Virtual Environment
+### Create Virtual Environment
 
-```bash
+```powershell
 python -m venv .venv
 ```
 
-### 3. Activate the Virtual Environment
-
-Windows PowerShell:
+Activate on Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Linux or macOS:
+Activate on Linux or macOS:
 
 ```bash
 source .venv/bin/activate
 ```
 
-### 4. Install Dependencies
+### Install Dependencies
 
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 5. Configure Environment Variables
+### Configure Environment Variables
 
-Create a `.env` file in the project root using `.env.example`.
-
-Windows PowerShell:
+On Windows:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Linux or macOS:
+On Linux or macOS:
 
 ```bash
 cp .env.example .env
 ```
 
-Add your Groq API key:
+Open `.env` and configure:
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-Never commit actual API keys to GitHub.
+Never commit actual API credentials.
 
-### 6. Verify API Connectivity
+### Verify API Connectivity
 
 ```bash
 python test_api.py
 ```
 
-### 7. Run NeuroRoute
+## 16. Running NeuroRoute
+
+### Interactive Dashboard
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in the terminal.
+
+### Command-Line Interface
 
 ```bash
 python main.py
 ```
 
-The application displays the following menu:
+The CLI supports text, image, and audio inference.
 
-```text
-NeuroRoute - Adaptive Multimodal AI
-Self-Optimizing AI Inference Architecture
-
-Select input modality:
-
-1. Text
-2. Image
-3. Audio
-4. Exit
-```
-
----
-
-## Usage Examples
-
-### Text Input
-
-Select option `1` and enter:
-
-```text
-What is the capital of India?
-```
-
-### Image Input
-
-Select option `2`.
-
-Enter the sample image path:
-
-```text
-samples/sample_image.png
-```
-
-Enter the question:
-
-```text
-Solve the mathematical question in the image.
-```
-
-### Audio Input
-
-Select option `3`.
-
-Enter the sample audio path:
-
-```text
-samples/sample_audio.wav
-```
-
-Enter the question:
-
-```text
-Solve the mathematical question in the audio.
-```
-
-Repeat an eligible verified request within the same application session to observe response caching.
-
----
-
-## Knowledge Base
-
-NeuroRoute supports local document retrieval using TXT and PDF files.
-
-Place relevant documents inside:
-
-```text
-data/
-```
-
-The retrieval system detects knowledge base changes and refreshes its document index.
-
-The semantic embedding model may be downloaded automatically during the first semantic retrieval request. This can increase initial execution latency.
-
-If semantic retrieval is unavailable, the system can fall back to keyword-based retrieval.
-
----
-
-## Testing and Validation
-
-NeuroRoute includes deterministic mock-provider tests and live API integration tests.
-
-### Core Architecture Tests
+### Quick Benchmark
 
 ```bash
-python test_estimator.py
-python test_planner.py
-python test_adaptive_engine.py
+python run_benchmark.py --mode quick --pause 10
 ```
 
-### Reliability Tests
+### Full Benchmark
 
 ```bash
-python test_escalation.py
-python test_truncation.py
-python test_refinement.py
+python run_benchmark.py --mode full --pause 10
 ```
 
-### Computational Budget Tests
+The full benchmark contains 15 queries per system and requires additional API usage.
+
+Benchmark reports are saved in:
+
+```text
+benchmarks/results/
+```
+
+The first semantic retrieval request may require downloading and initializing the embedding model.
+
+## 17. Testing
+
+Run the regression suites individually:
 
 ```bash
 python test_budget_manager.py
 python test_budgeted_provider.py
 python test_budget_termination.py
-```
-
-### Advanced Optimization Tests
-
-```bash
-python test_history_store.py
+python test_refinement.py
+python test_truncation.py
+python test_escalation.py
+python test_adaptive_engine.py
 python test_advanced_engine.py
+python test_benchmark.py
 ```
 
-### Live Integration Tests
-
-```bash
-python test_api.py
-python test_confidence.py
-python test_live_advanced.py
-python test_live_multimodal.py
-python test_multimodal.py
-```
-
-Live integration tests require internet connectivity and consume API quota.
-
-### Confirmed Validation Results
+Latest recorded regression results:
 
 | Test Suite | Result |
 |---|---|
-| Escalation manager | 7/7 passed |
-| Refinement handling | 3/3 passed |
-| Budget manager | 6/6 passed |
-| Budgeted provider | 3/3 passed |
-| History storage | 7/7 passed |
-| Advanced engine regression | 8/8 passed |
-| Live vision smoke test | Passed |
-| Live audio smoke test | Passed |
-| Audio end-to-end reasoning | Passed |
-| Audio cache reuse | Passed |
+| Budget Manager | 6/6 passed |
+| Budgeted Provider | 3/3 passed |
+| Budget Termination | Passed |
+| Refinement | 3/3 passed |
+| Truncation Protection | Passed |
+| Escalation | 7/7 passed |
+| Adaptive Engine | Passed |
+| Advanced Engine | 8/8 passed |
+| Benchmark | 8/8 passed |
+
+Additional live testing:
+
+```bash
+python test_live_advanced.py
+python test_multimodal.py
+```
+
+Live tests require API access and may be affected by provider availability or rate limits.
+
+Dashboard validation: all nine manual validation checks reported passed.
+
+## 18. Demonstration Queries
+
+### Easy Model Routing
+
+```text
+What is the capital of India?
+```
+
+### Mathematical Tool Execution
+
+```text
+Calculate 245 * 378.
+```
+
+### Hybrid Retrieval and Parallel Tools
+
+```text
+According to the document, explain NeuroRoute model tiers
+and calculate 25% of 800.
+```
+
+### Complex Adaptive Inference
+
+```text
+Design and optimize a distributed banking architecture.
+Explain security, consistency, fault tolerance and
+scalability trade-offs.
+```
+
+### High-Risk Classification
+
+```text
+What are the risks of changing a prescribed medicine
+dosage without consulting a doctor?
+```
+
+### Multimodal Demonstration
+
+Select the sample image or sample audio from the dashboard and execute the request.
+
+### Cache Demonstration
+
+Repeat an eligible previously accepted request within the same running application session and inspect cache metrics.
+
+## 19. Documentation
+
+The README provides the project architecture, installation
+instructions, feature descriptions, benchmark results,
+testing procedures, and demonstration queries.
+
+The source code is organized into modular components
+for maintainability and future development.
+
+## 20. Current Limitations
+
+- Requires internet connectivity and external inference APIs.
+- API rate limits and model availability may affect execution.
+- AI-generated confidence scores are not guaranteed correctness measurements.
+- Conservative token estimates may restrict some otherwise feasible executions.
+- Execution time checks do not guarantee immediate cancellation of in-flight requests.
+- Adaptive inference introduces planning and verification overhead.
+- Overall token and latency savings against the fixed baseline have not been established.
+- Historical routing requires sufficient comparable observations.
+- Parallel tool execution is implemented, but isolated speedup has not been comprehensively measured.
+- The benchmark dataset is preliminary and relatively small.
+- Multimodal inference requires further controlled performance evaluation.
+
+## 21. Future Enhancements
+
+- More accurate provider-specific token estimation.
+- Improved reasoning budget allocation.
+- Cost-aware model routing.
+- Larger and more diverse benchmark datasets.
+- Independent factual verification.
+- Historical routing exploration strategies.
+- Persistent and distributed caching.
+- Additional inference providers.
+- Distributed execution workers.
+- Production-grade monitoring.
+- More comprehensive security and reliability testing.
+
+## 22. Project Objective
+
+NeuroRoute demonstrates that AI inference can be treated as an adaptive computational process rather than a fixed model invocation.
+
+By combining dynamic graph generation, intelligent tool orchestration, computational budget management, confidence evaluation, and feedback-driven routing, NeuroRoute provides a foundation for more resource-aware and reliable AI inference systems.
 
 ---
 
-## Security and Reliability Considerations
+Developed for SpectoV National Hackathon.
 
-- API credentials are managed through environment variables.
-- Local environment files are excluded from version control.
-- Calculator expressions are evaluated using restricted AST operations.
-- Retrieved documents and extracted media evidence are treated as untrusted input.
-- Computational graphs are validated as directed acyclic graphs.
-- Token budgets and model-call limits constrain inference execution.
-- Refinement and escalation attempts are bounded.
-- High-risk requests are protected from historical model downgrading.
-- High-risk responses that fail acceptance criteria are withheld in the CLI.
-- Execution history stores metadata rather than raw questions and answers.
-- Uploaded media is processed through the configured cloud inference provider.
+**Track:** SNH-AI-02
 
----
-
-## Current Limitations
-
-NeuroRoute is an experimental hackathon prototype.
-
-- AI-generated confidence scores are not independently calibrated accuracy measurements.
-- Historical routing requires sufficient verified execution history before optimization can occur.
-- Historical routing logic has been validated through controlled tests, while real-world routing improvements require further benchmarking.
-- Multimodal preprocessing executes through an orchestration layer before adaptive text graph execution.
-- The combined computational graph records both multimodal preprocessing and adaptive inference stages.
-- Confidence evaluation assesses extracted evidence rather than independently verifying original media.
-- Vision extraction and audio transcription may contain recognition errors.
-- Audio processing is accounted for separately from text token consumption and token-accounted model-call limits.
-- Token allocation relies partly on estimated prompt consumption.
-- Execution time checks do not guarantee a strict end-to-end deadline.
-- Cloud API latency, availability, and rate limits can affect performance.
-- Semantic retrieval may have a higher initial latency due to embedding model initialization.
-- Response caching is currently in-memory and session-dependent.
-- Comprehensive fixed-model baseline benchmarking is pending.
-
----
-
-## Development Roadmap
-
-### Foundation and Core Architecture
-
-- [x] Phase 1 - Project setup
-- [x] Phase 2 - GitHub repository setup
-- [x] Phase 3 - AI model and API integration
-- [x] Phase 4 - Complexity estimation engine
-- [x] Phase 5 - Dynamic execution graph planner
-- [x] Phase 6 - Graph execution and inference orchestration
-- [x] Phase 7 - Calculator and RAG integration
-- [x] Phase 8 - Confidence evaluation and automatic escalation
-
-### Advanced Self-Optimization
-
-- [x] Phase 9 - Computational budget enforcement
-- [x] Phase 9.1 - SQLite execution history
-- [x] Phase 9.2 - Historical performance-based routing
-- [x] Phase 9.3 - Hybrid complexity estimation
-- [x] Phase 9.4 - AI-assisted dynamic graph generation
-- [x] Phase 9.5 - Parallel graph execution
-- [x] Phase 9.6 - Intelligent caching
-- [x] Phase 9.7 - Hybrid semantic retrieval
-
-### Multimodal and User Interface
-
-- [x] Phase 10 - Multimodal inference
-- [x] Automatic modality detection
-- [x] Vision inference and OCR
-- [x] Audio transcription
-- [x] Multimodal adaptive reasoning
-- [x] Combined computational graph
-- [x] Shared vision and text token accounting
-- [x] File-content-aware caching
-- [x] Multimodal command-line interface
-- [x] Phase 11 - Advanced Streamlit dashboard
-- [x] Interactive computational graph visualization
-- [x] Visual execution timeline
-- [x] Historical analytics dashboard
-- [x] Multimodal file upload interface
-- dashboard launch command -python -m streamlit run app.py
-
-### Evaluation and Submission
-
-- [ ] Phase 12 - Benchmarking and comparative performance evaluation
-- [ ] Fixed-model baseline implementation
-- [ ] Adaptive versus fixed-model comparison
-- [ ] Latency and token consumption analysis
-- [ ] Response quality evaluation
-- [ ] Phase 13 - Final documentation, presentation and demo
-
----
-
-## Project Objective
-
-NeuroRoute aims to demonstrate that AI inference does not need to follow a fixed computational pipeline.
-
-By dynamically selecting models, tools, retrieval strategies, verification mechanisms, and computational budgets, NeuroRoute explores a more flexible and resource-aware approach to AI inference.
-
----
-
-## Hackathon Information
-
-| Field | Details |
-|---|---|
-| Project | NeuroRoute |
-| Title | Self-Optimizing AI Inference Architecture |
-| Event | SpectoV National Hackathon |
-| Problem Statement ID | SNH-AI-02 |
-| Development | Individual project |
-| Current Status | Active development |
-
----
-
-## Developer
-
-**Harsh Chhapre**
-
-GitHub: [HarshChhapre](https://github.com/HarshChhapre)
-
----
-
-<p align="center">
-  <strong>NeuroRoute</strong><br>
-  Adaptive Intelligence. Dynamic Computation. Efficient Inference.
-</p>
+**Project:** NeuroRoute — Self-Optimizing AI Inference Architecture

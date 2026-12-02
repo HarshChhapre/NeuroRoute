@@ -743,67 +743,11 @@ def render_architecture():
 
 def render_benchmarks():
 
-    st.title("Performance benchmarks")
-
-    st.info(
-        "Controlled fixed-model versus adaptive "
-        "benchmarking will be integrated in Phase 12."
+    from dashboard.benchmark_view import (
+        render_benchmarks as render_benchmark_dashboard,
     )
 
-    st.subheader("Initial observed live results")
-
-    st.table([
-        {
-            "Execution": "Simple factual query",
-            "Latency (ms)": 724.00,
-            "Tokens": 162
-        },
-        {
-            "Execution": "Calculator query",
-            "Latency (ms)": 837.66,
-            "Tokens": 666
-        },
-        {
-            "Execution": "Hybrid RAG cold start",
-            "Latency (ms)": 12704.65,
-            "Tokens": 2473
-        },
-        {
-            "Execution": "Cached RAG request",
-            "Latency (ms)": 2.56,
-            "Tokens": 0
-        },
-        {
-            "Execution": "Audio reasoning",
-            "Latency (ms)": 3978.40,
-            "Tokens": 1886
-        },
-        {
-            "Execution": "Cached audio reasoning",
-            "Latency (ms)": 6.12,
-            "Tokens": 0
-        },
-    ])
-
-    st.caption(
-        "Previously recorded individual live test "
-        "results. These are reference observations, "
-        "not newly executed benchmarks."
-    )
-
-    st.subheader("Planned controlled evaluation")
-
-    st.markdown("""
-    The next development phase will compare:
-
-    - Fixed heavy-model inference.
-    - NeuroRoute adaptive inference.
-    - End-to-end execution latency.
-    - Total token consumption.
-    - Task correctness.
-    - Completion and failure rates.
-    - Cache performance as a separate experiment.
-    """)
+    render_benchmark_dashboard()
 
 
 def main():

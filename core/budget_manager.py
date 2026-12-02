@@ -1,4 +1,3 @@
-
 import time
 
 from config import (
@@ -19,7 +18,6 @@ class BudgetManager:
         max_model_calls=MAX_MODEL_CALLS,
         max_execution_time=MAX_EXECUTION_TIME_SECONDS
     ):
-
         self.max_total_tokens = max_total_tokens
         self.completion_budget = completion_budget
         self.max_model_calls = max_model_calls
@@ -35,7 +33,6 @@ class BudgetManager:
 
     @property
     def remaining_tokens(self):
-
         return max(
             0,
             self.max_total_tokens - self.used_tokens
@@ -43,7 +40,6 @@ class BudgetManager:
 
     @property
     def remaining_completion_tokens(self):
-
         return max(
             0,
             self.completion_budget
@@ -51,16 +47,34 @@ class BudgetManager:
         )
 
     @property
-    def elapsed_seconds(self):
+    def remaining_model_calls(self):
+        return max(
+            0,
+            self.max_model_calls - self.model_calls
+        )
 
+    @property
+    def elapsed_seconds(self):
         return time.perf_counter() - self.start_time
 
-    def allocate(self, requested_tokens):
-
+    def allocate(
+        self,
+        requested_tokens,
+        prompt_tokens=0,
+        reserved_tokens=0,
+        reserved_completion_tokens=0,
+        reserved_calls=0,
+        minimum_tokens=MIN_COMPLETION_TOKENS
+    ):
         allocation = {
             "allowed": False,
             "requested_tokens": requested_tokens,
             "allocated_tokens": 0,
+            "reserved_tokens": reserved_tokens,
+            "reserved_completion_tokens": (
+                reserved_completion_tokens
+            ),
+            "reserved_calls": reserved_calls,
             "reason": None
         }
 
@@ -68,22 +82,31 @@ class BudgetManager:
             allocation["reason"] = "token_usage_unknown"
             return allocation
 
-        if self.model_calls >= self.max_model_calls:
-            allocation["reason"] = "model_call_limit_reached"
+        if self.remaining_model_calls <= reserved_calls:
+            allocation["reason"] = (
+                "model_call_limit_reached"
+            )
             return allocation
 
         if self.elapsed_seconds >= self.max_execution_time:
-            allocation["reason"] = "execution_time_limit_reached"
+            allocation["reason"] = (
+                "execution_time_limit_reached"
+            )
             return allocation
 
         available = min(
             requested_tokens,
-            self.remaining_tokens,
+            self.remaining_tokens
+            - prompt_tokens
+            - reserved_tokens,
             self.remaining_completion_tokens
+            - reserved_completion_tokens
         )
 
-        if available < MIN_COMPLETION_TOKENS:
-            allocation["reason"] = "insufficient_token_budget"
+        if available < minimum_tokens:
+            allocation["reason"] = (
+                "insufficient_token_budget"
+            )
             return allocation
 
         allocation.update({
@@ -94,8 +117,11 @@ class BudgetManager:
 
         return allocation
 
-    def record_usage(self, model_result, role="inference"):
-
+    def record_usage(
+        self,
+        model_result,
+        role="inference"
+    ):
         total_tokens = model_result.get("total_tokens")
         output_tokens = model_result.get("output_tokens")
 
@@ -122,7 +148,7 @@ class BudgetManager:
 
         utilization = (
             self.used_tokens / self.max_total_tokens
-        ) * 100
+        ) * 100 if self.max_total_tokens > 0 else 0
 
         return {
             "max_total_tokens": self.max_total_tokens,
@@ -138,9 +164,14 @@ class BudgetManager:
             "budget_utilization": round(utilization, 2),
             "model_calls": self.model_calls,
             "max_model_calls": self.max_model_calls,
+            "remaining_model_calls": (
+                self.remaining_model_calls
+            ),
             "usage_unknown": self.usage_unknown,
             "budget_exceeded": (
                 self.used_tokens > self.max_total_tokens
+                or self.used_completion_tokens
+                > self.completion_budget
             ),
             "elapsed_seconds": round(
                 self.elapsed_seconds, 3
